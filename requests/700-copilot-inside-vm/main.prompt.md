@@ -45,7 +45,7 @@
 
 Принято: проект найден и продолжение работы перенесено на локальную копию `C:\Java\workspaces\vibecoding-training`; подготовленный `UPD3` отделён и закоммичен перед обработкой этого запроса.
 
-## UPD5
+## UPD5 (tracked: 50419f9f : fdc93d34)
 
 Теперь смотри, там пока мы перезапускали иде-шку то остался `## UPD3` без tracked. Поправи
 
@@ -79,3 +79,7 @@
 ### RESULT (UPD5.3)
 
 Модуль 700 выровнен по структуре референса 650: полезная нагрузка находится в [tools/SKILL.md](../../modules/700-copilot-inside-vm/tools/SKILL.md), scripts — в [tools/scripts](../../modules/700-copilot-inside-vm/tools/scripts), а 27 screenshots — плоско в [tools/img](../../modules/700-copilot-inside-vm/tools/img) с осмысленными именами. Старые `screenshots/` и `tools/skill/` удалены; ссылки skill/inventory обновлены и проверены.
+
+### RESULT (UPD5.4)
+
+Оставшийся development log перенесён через `git mv` в [requests/700-copilot-inside-vm/main.prompt.md](../../requests/700-copilot-inside-vm/main.prompt.md). В `requests` оставлен только этот prompt-файл; payload, scripts и изображения остаются в модуле 700. `UPD5` завершён без создания `UPD6`.
