@@ -108,7 +108,7 @@
 
 Локальная Git identity настроена для VS Code и не записывается в tracked-файлы. Проверено: obsolete archive `requests/bp` отсутствует, inventory удалён, module links и UNC notes присутствуют, staged deletion из `work/076-task` закоммичен. `UPD6` готов к закрытию после финального status record.
 
-## UPD7 (tracked: 17adae4a : cba53d31) (tracked: 2e35cf18 : bc71e882) (tracked: 4e7489a1 : 965bcba6) (tracked: 99c7e21f : 965bcba6)
+## UPD7 (tracked: 17adae4a : cba53d31) (tracked: 2e35cf18 : bc71e882) (tracked: 4e7489a1 : -) (tracked: 7b3afa19 : -) (tracked: 52946eb8 : -)  (tracked: [99c7e21f : 965bcba6)
 
 Теперь давай запушаем на удаленный git. Создай мне тут в проекте в `./.ssh` ключик с pass phrase который я введу сам в терминале. Ты залочься на askQuestions tool чтобы я имел возможость ввести его. Публичный ключ я добавлю к репозиторию. Я хочу чтобы при каждом пуше git-scm менеджер запрашивал у меня pass phrase перед пушем. 
 
@@ -128,7 +128,7 @@
 
 По последней просьбе повторную генерацию ключей я не запускаю. Запустите вручную из корня репозитория: `Remove-Item -LiteralPath .\.ssh\id_ed25519, .\.ssh\id_ed25519.pub -Force; ssh-keygen -t ed25519 -f "$PWD\.ssh\id_ed25519" -C "vibecoding-training-github"`. Введите новую passphrase дважды непосредственно в терминале, затем добавьте содержимое `.ssh/id_ed25519.pub` в GitHub и запустите [push-current-branch.ps1](../../.ssh/push-current-branch.ps1).
 
-## UPD8 (tracked: 6827923d : a5431847)
+## UPD8 (tracked: 37004c4b : 57e667e1) (tracked: 6827923d : a5431847) 
 
 продолжи. go
 
