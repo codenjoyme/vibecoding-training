@@ -14,3 +14,11 @@
 Создан [skill/SETUP-INVENTORY.md](skill/SETUP-INVENTORY.md) и helper [get-setup-inventory.ps1](skill/scripts/get-setup-inventory.ps1); inventory содержит все 30 исходных артефактов и timestamps, а `SKILL.md` связывает все 20 screenshots с соответствующими ручными checkpoints.
 
 Проверено: все 13 PowerShell-файлов успешно проходят parser, 74 ссылки из `SKILL.md` разрешаются, inventory генерируется на UNC-пути без placeholders.
+
+## UPD2 (tracked: 3c958de1 : fa97d134)
+
+дальше каждый мой запрос в отдельном UPD делай, скопировав текст as is в helm-log файл
+
+### RESULT (UPD2)
+
+Принято: каждый следующий запрос будет записываться в отдельный последовательный UPD в этом helm-log с дословным текстом запроса; после выполнения будет добавляться соответствующий RESULT.
