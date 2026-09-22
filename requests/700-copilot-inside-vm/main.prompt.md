@@ -100,3 +100,7 @@
 
 Удалена obsolete-копия `requests/bp/work/700-copilot-inside-vm`; в модуле удалены устаревшие `tools/SETUP-INVENTORY.md` и его генератор, а chronology и ссылки полезной нагрузки перепривязаны к сохранённым scripts/images. Git identity будет записана только в локальную конфигурацию репозитория и не будет храниться в проектных файлах.
 
+### RESULT (UPD6.2)
+
+В [instructions/create-training-module.agent.md](../../instructions/create-training-module.agent.md) добавлено правило для image-rich modules: использовать `tools/SKILL.md`, `tools/scripts/` и плоский `tools/img/` с осмысленными именами и обновлёнными Markdown-ссылками. Создан [tools/UNC-WORKSPACE-NOTES.md](../../modules/700-copilot-inside-vm/tools/UNC-WORKSPACE-NOTES.md) с рекомендацией использовать VHD/UNC для обмена и backup, но не как активное workspace, а также с диагностикой editor/PowerShell/Git расхождений и recovery procedure.
+

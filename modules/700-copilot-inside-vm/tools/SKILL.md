@@ -8,6 +8,8 @@ version: 1.0.0
 
 This skill reconstructs the captured setup: a Generation 2 Windows 11 Pro guest, Hyper-V on the host, an external network switch, VS Code with GitHub Copilot, a custom VS Code data directory, and a BitLocker-protected VHDX exposed to the guest through VMConnect Enhanced Session Mode. The retained visual evidence is in [tools/img](./img), and the reproducible payload is in [tools/scripts](./scripts).
 
+For the operational limits and recovery procedure for redirected VHD/UNC workspaces, read [UNC-WORKSPACE-NOTES.md](./UNC-WORKSPACE-NOTES.md).
+
 Run steps marked **Host** in an elevated PowerShell on the physical Windows machine and steps marked **Guest** in the Windows 11 VM. Replace example paths and account-specific values before running commands. Never put BitLocker passwords, GitHub device codes, recovery keys, or access tokens in a script or in this document.
 
 ## Observed chronology

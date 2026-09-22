@@ -2,6 +2,8 @@
 
 In this module, you will reproduce a Windows 11 Pro development VM on a Windows host, authenticate GitHub Copilot, and share a BitLocker-protected host workspace through VMConnect. The workflow is Windows-only: use `c:/workspaces/` for Windows examples, or `~/workspaces/` when translating the workspace idea to macOS/Linux with another hypervisor.
 
+Before using the redirected share as a live workspace, read [UNC workspace notes](./tools/UNC-WORKSPACE-NOTES.md). The shared VHDX is useful for copying and backup, while a local guest path is the recommended active workspace.
+
 ## Prerequisites
 
 See [module overview](about.md) for full prerequisites list.
