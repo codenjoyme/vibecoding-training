@@ -5,7 +5,7 @@ param(
     [string]$VMName = "WinDev-VSCode",
     [Parameter(Mandatory = $true)]
     [string]$ISOPath,
-    [string]$VMRoot = "C:\Java\Virtual\windows-vscode-copilot",
+    [string]$VMRoot = "C:\workspaces\Virtual\windows-vscode-copilot",
     [ValidateRange(1, 64)]
     [int]$ProcessorCount = 4,
     [UInt64]$StartupMemoryBytes = 4GB,

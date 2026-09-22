@@ -1,7 +1,7 @@
 #requires -RunAsAdministrator
 [CmdletBinding()]
 param(
-    [string]$VHDPath = "C:\Java\Virtual\iso\projects_share.vhdx",
+    [string]$VHDPath = "C:\workspaces\Virtual\iso\projects_share.vhdx",
     [ValidatePattern("^[A-Za-z]$")]
     [string]$DriveLetter = "X",
     [ValidateRange(1024, 67108864)]

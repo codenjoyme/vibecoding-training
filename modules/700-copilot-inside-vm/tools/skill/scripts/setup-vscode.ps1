@@ -1,8 +1,8 @@
 [CmdletBinding()]
 param(
-    [string]$CodePath = "C:\Java\tools\VSCode-win32-x64-1.138.0\Code.exe",
-    [string]$UserDataDir = "C:\Java\tools\vscode-settings\data",
-    [string]$ExtensionsDir = "C:\Java\tools\vscode-settings\extensions",
+    [string]$CodePath = "C:\workspaces\tools\VSCode-win32-x64-1.138.0\Code.exe",
+    [string]$UserDataDir = "C:\workspaces\tools\vscode-settings\data",
+    [string]$ExtensionsDir = "C:\workspaces\tools\vscode-settings\extensions",
     [string]$WorkspacePath
 )
 

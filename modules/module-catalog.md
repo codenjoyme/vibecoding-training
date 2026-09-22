@@ -72,4 +72,5 @@
 | 600 | Microsoft Teams AI Chat Summarizer | Build a Dockerized Python app that authenticates to Entra ID, reads Teams chats via Microsoft Graph, summarizes with an LLM, and posts back to a dedicated chat |
 | 620 | Microsoft Teams Meeting Transcription | Convert Teams meeting `.docx` transcripts to clean text with optional speaker anonymization, ready for LLM summarization |
 | 650 | WinAPI MCP Toolbox | Install a self-contained Python MCP server that exposes Windows automation tools (screenshots, mouse, keyboard, clipboard, processes) so the agent can drive your desktop |
+| 700 | Windows 11 Pro Hyper-V VM with GitHub Copilot | Build an isolated Windows AI-development VM with an encrypted host workspace shared through VMConnect |
 | 900 | Course Feedback & Completion | Reflect on your learning journey, provide structured feedback on the training course, and send it to the course author for continuous improvement |
