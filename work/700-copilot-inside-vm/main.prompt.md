@@ -23,7 +23,7 @@
 
 Принято: каждый следующий запрос будет записываться в отдельный последовательный UPD в этом helm-log с дословным текстом запроса; после выполнения будет добавляться соответствующий RESULT.
 
-## UPD3
+## UPD3 (tracked: 7af1de66 : 776159e1)
 
 Давай сделаем из  work/700-copilot-inside-vm модуль, который будет по всем нанонам instructions/create-training-module.agent.md. Из его части work/700-copilot-inside-vm/skill сделаем полезную нагрузку, а все остальное перенеси в requests bp work. Там добавились новые картинки по шагам (work/700-copilot-inside-vm/setup/setup-workspace-share/0_1.png work/700-copilot-inside-vm/setup/setup-workspace-share/0_2.png work/700-copilot-inside-vm/setup/setup-workspace-share/0_3.png work/700-copilot-inside-vm/setup/setup-workspace-share/0_4.pngб work/700-copilot-inside-vm/setup/setup-vscode/11.png work/700-copilot-inside-vm/setup/setup-vscode/12.png work/700-copilot-inside-vm/setup/setup-vscode/13.png), опроцеси их тоже, добавив в определенные места получившегося решения. И замени C:\Java\ на C:\workspaces\ по всем скриптам. Картинки я заретушировал, можешь их добавлять в гит тоже
 
@@ -44,3 +44,30 @@
 ### RESULT (UPD4)
 
 Принято: проект найден и продолжение работы перенесено на локальную копию `C:\Java\workspaces\vibecoding-training`; подготовленный `UPD3` отделён и закоммичен перед обработкой этого запроса.
+
+## UPD5
+
+Теперь смотри, там пока мы перезапускали иде-шку то остался `## UPD3` без tracked. Поправи
+
+ВТорой момент - ты стал вести телеметрию итеративного промпта в [text](../../.dark-factory/teams/iterative_prompt/status.jsonl) а изначально в проекте он должен быть тут [text](../../.telemetry/iterative_prompt/status.jsonl). Перенести туда все. А так же поменяй default в самом скиле итеративного промпта, чтобы `.dark-factory` заменялось на `.telemetry`. 
+
+Еще мне надо, чтобы [text](.) ты перенес в [text](../../requests) через git mv. 
+
+В скиле [text](../../modules/700-copilot-inside-vm/tools/skill/SKILL.md) остались ссылки на старое местоположение картинок. 
+
+Я прошу тебя содержимое папки [text](../../modules/700-copilot-inside-vm/screenshots) переместить внутрь [text](../../modules/700-copilot-inside-vm/tools/img). 
+
+Убрать все подпапки картинок, дав им нормально осмысленное название вместо `1.png`, `2.png` и так далее. Пусть имена будут такие как в [text](../../modules/650-winapi/tools/img). 
+
+Вообще структуру этого модуля  возьми за референс [text](../../modules/650-winapi). Там нет `tools/skill/SKILL.md` и `../screenshoot` там `tools/SKILL.md` и `tools/img`.
+
+...так стой, откуда взялось `requests/bp/work/700-...`
+я просил в `requests/700-...` переместить оставшийся `main.prompt.md` файл и все. Отсальное у нас уже ушло в `modules` и потому тут в `requests` не нужно. Исправи и продолжи. 
+
+...И коммить плиз каждый этап работы отдельно. Отдельно правку tracked, отдельно итеративный промпт, отдельно выравнивание картинок и все это что мы делаем
+
+...нет, это не будет UPD6, это ч тебе добавил что надо сделать в UPD5 как дополнение
+
+### RESULT (UPD5.1)
+
+Восстановлена tracking-аннотация для `UPD3`: заголовок теперь содержит пару `7af1de66 : 776159e1`. Остальные пункты `UPD5` продолжаются ниже по workflow.
