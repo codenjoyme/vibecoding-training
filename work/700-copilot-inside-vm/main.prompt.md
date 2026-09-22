@@ -27,8 +27,6 @@
 
 Давай сделаем из  work/700-copilot-inside-vm модуль, который будет по всем нанонам instructions/create-training-module.agent.md. Из его части work/700-copilot-inside-vm/skill сделаем полезную нагрузку, а все остальное перенеси в requests bp work. Там добавились новые картинки по шагам (work/700-copilot-inside-vm/setup/setup-workspace-share/0_1.png work/700-copilot-inside-vm/setup/setup-workspace-share/0_2.png work/700-copilot-inside-vm/setup/setup-workspace-share/0_3.png work/700-copilot-inside-vm/setup/setup-workspace-share/0_4.pngб work/700-copilot-inside-vm/setup/setup-vscode/11.png work/700-copilot-inside-vm/setup/setup-vscode/12.png work/700-copilot-inside-vm/setup/setup-vscode/13.png), опроцеси их тоже, добавив в определенные места получившегося решения. И замени C:\Java\ на C:\workspaces\ по всем скриптам. Картинки я заретушировал, можешь их добавлять в гит тоже
 
-...стой я вижу как тебе сложно дается работать с внешним диском. Давай я перенесу проект внутрь твоего диска С и там продолжишь. Готово я все перенес. Осмотрись сейчас и продолжи
-
 ### RESULT (UPD3)
 
 Готово: создан учебный модуль [modules/700-copilot-inside-vm](../../modules/700-copilot-inside-vm) с [about.md](../../modules/700-copilot-inside-vm/about.md), [walkthrough.md](../../modules/700-copilot-inside-vm/walkthrough.md), полезной нагрузкой [tools/skill](../../modules/700-copilot-inside-vm/tools/skill) и 27 ретушированными screenshots.
@@ -38,3 +36,11 @@
 Все PowerShell-скрипты в исходниках, payload и архиве используют `C:\workspaces\` вместо `C:\Java\`; проверено 38 scripts, `ParseErrors=0`. Исходные [setup](../../requests/bp/work/700-copilot-inside-vm/setup) и [skill](../../requests/bp/work/700-copilot-inside-vm/skill) перенесены в [requests/bp/work/700-copilot-inside-vm](../../requests/bp/work/700-copilot-inside-vm).
 
 Проверено: 79 ссылок в module payload разрешаются, все 7 новых screenshot references присутствуют, inventory содержит 37 артефактов, diagnostics модуля и интеграционных файлов не нашли ошибок.
+
+## UPD4 (tracked: 77daea6f : dad34c1c)
+
+стой я вижу как тебе сложно дается работать с внешним диском. Давай я перенесу проект внутрь твоего диска С и там продолжишь. Готово я все перенес. Осмотрись сейчас и продолжи
+
+### RESULT (UPD4)
+
+Принято: проект найден и продолжение работы перенесено на локальную копию `C:\Java\workspaces\vibecoding-training`; подготовленный `UPD3` отделён и закоммичен перед обработкой этого запроса.
