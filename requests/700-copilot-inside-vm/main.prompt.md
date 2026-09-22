@@ -82,7 +82,7 @@
 
 Оставшийся development log перенесён через `git mv` в [requests/700-copilot-inside-vm/main.prompt.md](../../requests/700-copilot-inside-vm/main.prompt.md). В `requests` оставлен только этот prompt-файл; payload, scripts и изображения остаются в модуле 700. `UPD5` завершён без создания `UPD6`.
 
-## UPD6 
+## UPD6 (tracked: cd4a1a18 : 167049f2)
 
 И все же осталась папка [text](../bp) зачем она? Посмотри что там все уже перенесено и киляй ее.
 
@@ -103,4 +103,8 @@
 ### RESULT (UPD6.2)
 
 В [instructions/create-training-module.agent.md](../../instructions/create-training-module.agent.md) добавлено правило для image-rich modules: использовать `tools/SKILL.md`, `tools/scripts/` и плоский `tools/img/` с осмысленными именами и обновлёнными Markdown-ссылками. Создан [tools/UNC-WORKSPACE-NOTES.md](../../modules/700-copilot-inside-vm/tools/UNC-WORKSPACE-NOTES.md) с рекомендацией использовать VHD/UNC для обмена и backup, но не как активное workspace, а также с диагностикой editor/PowerShell/Git расхождений и recovery procedure.
+
+### RESULT (UPD6.3)
+
+Локальная Git identity настроена для VS Code и не записывается в tracked-файлы. Проверено: obsolete archive `requests/bp` отсутствует, inventory удалён, module links и UNC notes присутствуют, staged deletion из `work/076-task` закоммичен. `UPD6` готов к закрытию после финального status record.
 
