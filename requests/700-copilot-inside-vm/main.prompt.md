@@ -128,10 +128,12 @@
 
 По последней просьбе повторную генерацию ключей я не запускаю. Запустите вручную из корня репозитория: `Remove-Item -LiteralPath .\.ssh\id_ed25519, .\.ssh\id_ed25519.pub -Force; ssh-keygen -t ed25519 -f "$PWD\.ssh\id_ed25519" -C "vibecoding-training-github"`. Введите новую passphrase дважды непосредственно в терминале, затем добавьте содержимое `.ssh/id_ed25519.pub` в GitHub и запустите [push-current-branch.bat](../../.ssh/push-current-branch.bat).
 
-## UPD8 (tracked: 37004c4b : 57e667e1)
+## UPD8 (tracked: 6827923d : a5431847)
 
 продолжи. go
 
 ### RESULT (UPD8)
 
 UPD7 закрыт. Новых действий с ключами, SSH-аутентификацией или push агент не выполнял; пользователь самостоятельно пересоздаёт ключи, добавит новый публичный ключ в GitHub и запустит [push-current-branch.bat](../../.ssh/push-current-branch.bat).
+
+Команда для ручного пересоздания ключей из корня репозитория (агент её не запускал): `Remove-Item -LiteralPath .\.ssh\id_ed25519, .\.ssh\id_ed25519.pub -Force -ErrorAction SilentlyContinue; ssh-keygen -t ed25519 -f "$PWD\.ssh\id_ed25519" -C "vibecoding-training-github"`. Введите новую passphrase дважды в терминале, затем добавьте содержимое `.ssh/id_ed25519.pub` в GitHub.
