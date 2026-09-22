@@ -108,3 +108,14 @@
 
 Локальная Git identity настроена для VS Code и не записывается в tracked-файлы. Проверено: obsolete archive `requests/bp` отсутствует, inventory удалён, module links и UNC notes присутствуют, staged deletion из `work/076-task` закоммичен. `UPD6` готов к закрытию после финального status record.
 
+## UPD7 (tracked: 2e35cf18 : bc71e882)
+
+Теперь давай запушаем на удаленный git. Создай мне тут в проекте в `./.ssh` ключик с pass phrase который я введу сам в терминале. Ты залочься на askQuestions tool чтобы я имел возможость ввести его. Публичный ключ я добавлю к репозиторию. Я хочу чтобы при каждом пуше git-scm менеджер запрашивал у меня pass phrase перед пушем. 
+
+### RESULT (UPD7)
+
+Read-only research completed. No key generation, SSH authentication, push, remote rewrite, or setup/configuration change was performed. The live repository origin is an HTTPS GitHub URL; local and global `core.sshCommand`, `credential.helper`, `ssh.variant`, and `remote.origin.pushurl` are unset, while the system Git credential helper is `manager`. The repository-local `.ssh` directory is absent, and [`.gitignore`](../../.gitignore#L24) already ignores `.ssh/`.
+
+Existing guidance is limited: [git-workflow.agent.md](../../instructions/git-workflow.agent.md#L477) documents key generation and copying a public key; [setup-git-for-vhd.ps1](../../modules/700-copilot-inside-vm/tools/scripts/setup-git-for-vhd.ps1#L3) and [tools/SKILL.md](../../modules/700-copilot-inside-vm/tools/SKILL.md#L282) clone over HTTPS; [connect-course-to-github.agent.md](../../instructions/connect-course-to-github.agent.md#L48) also assumes HTTPS. [UNC-WORKSPACE-NOTES.md](../../modules/700-copilot-inside-vm/tools/UNC-WORKSPACE-NOTES.md#L3) recommends keeping the active workspace on the guest's local drive instead of the redirected share.
+
+Recommended later from the repository root: keep the private key at `<REPO_ROOT>/.ssh/id_ed25519` and publish only its `.pub` file; configure repository-local `core.sshCommand` with `ssh -o IdentityFile=none -o IdentityFile="<absolute-repo-key-path>" -o IdentitiesOnly=yes -o IdentityAgent=none`; then switch the current origin with `git remote set-url origin git@github.com:codenjoyme/vibecoding-training.git`. `IdentityAgent=none` bypasses ssh-agent caching, `IdentityFile=none` plus the explicit key excludes default identity files, and `IdentitiesOnly=yes` excludes agent-offered identities. Validate the effective options with `ssh -G` and authentication with `git ls-remote origin`; each new Git SSH process should request the key passphrase.
