@@ -108,7 +108,7 @@
 
 Локальная Git identity настроена для VS Code и не записывается в tracked-файлы. Проверено: obsolete archive `requests/bp` отсутствует, inventory удалён, module links и UNC notes присутствуют, staged deletion из `work/076-task` закоммичен. `UPD6` готов к закрытию после финального status record.
 
-## UPD7 (tracked: 99c7e21f : 965bcba6)
+## UPD7 (tracked: 17adae4a : cba53d31) (tracked: 2e35cf18 : bc71e882) (tracked: 4e7489a1 : 965bcba6) (tracked: 99c7e21f : 965bcba6)
 
 Теперь давай запушаем на удаленный git. Создай мне тут в проекте в `./.ssh` ключик с pass phrase который я введу сам в терминале. Ты залочься на askQuestions tool чтобы я имел возможость ввести его. Публичный ключ я добавлю к репозиторию. Я хочу чтобы при каждом пуше git-scm менеджер запрашивал у меня pass phrase перед пушем. 
 
@@ -126,7 +126,7 @@
 
 Тест батника дошёл до трёх запросов passphrase, но завершился `Permission denied (publickey)`, потому что passphrase была введена неверно или новый публичный ключ ещё не добавлен в GitHub. Push из этого сеанса не выполнен. Старый публичный ключ в настройках GitHub нужно удалить вручную, а новый публичный ключ добавить вручную.
 
-По последней просьбе повторную генерацию ключей я не запускаю. Запустите вручную из корня репозитория: `Remove-Item -LiteralPath .\.ssh\id_ed25519, .\.ssh\id_ed25519.pub -Force; ssh-keygen -t ed25519 -f "$PWD\.ssh\id_ed25519" -C "vibecoding-training-github"`. Введите новую passphrase дважды непосредственно в терминале, затем добавьте содержимое `.ssh/id_ed25519.pub` в GitHub и запустите [push-current-branch.bat](../../.ssh/push-current-branch.bat).
+По последней просьбе повторную генерацию ключей я не запускаю. Запустите вручную из корня репозитория: `Remove-Item -LiteralPath .\.ssh\id_ed25519, .\.ssh\id_ed25519.pub -Force; ssh-keygen -t ed25519 -f "$PWD\.ssh\id_ed25519" -C "vibecoding-training-github"`. Введите новую passphrase дважды непосредственно в терминале, затем добавьте содержимое `.ssh/id_ed25519.pub` в GitHub и запустите [push-current-branch.ps1](../../.ssh/push-current-branch.ps1).
 
 ## UPD8 (tracked: 6827923d : a5431847)
 
@@ -134,6 +134,17 @@
 
 ### RESULT (UPD8)
 
-UPD7 закрыт. Новых действий с ключами, SSH-аутентификацией или push агент не выполнял; пользователь самостоятельно пересоздаёт ключи, добавит новый публичный ключ в GitHub и запустит [push-current-branch.bat](../../.ssh/push-current-branch.bat).
+UPD7 закрыт. Новых действий с ключами, SSH-аутентификацией или push агент не выполнял; пользователь самостоятельно пересоздаёт ключи, добавит новый публичный ключ в GitHub и запустит [push-current-branch.ps1](../../.ssh/push-current-branch.ps1).
 
 Команда для ручного пересоздания ключей из корня репозитория (агент её не запускал): `Remove-Item -LiteralPath .\.ssh\id_ed25519, .\.ssh\id_ed25519.pub -Force -ErrorAction SilentlyContinue; ssh-keygen -t ed25519 -f "$PWD\.ssh\id_ed25519" -C "vibecoding-training-github"`. Введите новую passphrase дважды в терминале, затем добавьте содержимое `.ssh/id_ed25519.pub` в GitHub.
+
+## UPD9 (tracked: 69ac6e94 : c572d803)
+
+отчитайся в UPD9 c 'этим что тебе написал, а так же добавь туда
+.ssh/push-current-branch.bat надо сделать ps1
+
+### RESULT (UPD9)
+
+`ed25519` — это не magic number, а название современного алгоритма криптографических SSH-ключей. В команде `ssh-keygen -t ed25519` параметр `-t` означает `type`, то есть тип ключа. `id_ed25519` — приватный ключ, `id_ed25519.pub` — публичный ключ для GitHub, `SHA256:...` — fingerprint конкретной пары, а passphrase защищает приватный ключ локально. Число `25519` запоминать не нужно: это часть названия алгоритма, а не пароль и не секрет.
+
+Старый [push-current-branch.bat](../../.ssh/push-current-branch.bat) заменён на [push-current-branch.ps1](../../.ssh/push-current-branch.ps1). PowerShell-скрипт запускается из корня репозитория или из любой другой папки, использует `.ssh/id_ed25519` и `.ssh/known_hosts`, временно отключает `askpass` и `ssh-agent`, выполняет `git push origin HEAD`, а затем восстанавливает переменные окружения. Passphrase вводится вручную в терминале и в скрипте не сохраняется. Скрипт не запускался: проверена только его структура и синтаксис.
