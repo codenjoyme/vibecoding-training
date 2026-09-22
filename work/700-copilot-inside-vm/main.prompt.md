@@ -71,3 +71,7 @@
 ### RESULT (UPD5.1)
 
 Восстановлена tracking-аннотация для `UPD3`: заголовок теперь содержит пару `7af1de66 : 776159e1`. Остальные пункты `UPD5` продолжаются ниже по workflow.
+
+### RESULT (UPD5.2)
+
+Итеративный prompt runtime переведён на `.telemetry/iterative_prompt`: default, discovery документация, IDE runtime и тестовые ожидания обновлены. История из `.dark-factory/teams/iterative_prompt/status.jsonl` объединена с существующей [`.telemetry/iterative_prompt/status.jsonl`](../../.telemetry/iterative_prompt/status.jsonl): сохранены все 23 записи, включая start `UPD5`; ошибочных записей `UPD6` нет. Проверено: 12 тестов и compileall прошли.
