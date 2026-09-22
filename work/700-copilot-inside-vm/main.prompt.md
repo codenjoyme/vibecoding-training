@@ -75,3 +75,7 @@
 ### RESULT (UPD5.2)
 
 Итеративный prompt runtime переведён на `.telemetry/iterative_prompt`: default, discovery документация, IDE runtime и тестовые ожидания обновлены. История из `.dark-factory/teams/iterative_prompt/status.jsonl` объединена с существующей [`.telemetry/iterative_prompt/status.jsonl`](../../.telemetry/iterative_prompt/status.jsonl): сохранены все 23 записи, включая start `UPD5`; ошибочных записей `UPD6` нет. Проверено: 12 тестов и compileall прошли.
+
+### RESULT (UPD5.3)
+
+Модуль 700 выровнен по структуре референса 650: полезная нагрузка находится в [tools/SKILL.md](../../modules/700-copilot-inside-vm/tools/SKILL.md), scripts — в [tools/scripts](../../modules/700-copilot-inside-vm/tools/scripts), а 27 screenshots — плоско в [tools/img](../../modules/700-copilot-inside-vm/tools/img) с осмысленными именами. Старые `screenshots/` и `tools/skill/` удалены; ссылки skill/inventory обновлены и проверены.

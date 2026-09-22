@@ -34,7 +34,7 @@ Enable Hyper-V, choose stable host paths under `C:\workspaces\`, and prepare an 
 1. Run the payload script from the repository root:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\hyperv-setup.ps1
+   .\modules\700-copilot-inside-vm\tools\scripts\hyperv-setup.ps1
    ```
 
 1. Restart Windows if the optional-feature command requests it, then reopen an elevated PowerShell session.
@@ -53,28 +53,28 @@ Create the guest disk, configure CPU and dynamic memory, attach the ISO, enable 
 
    ```powershell
    $iso = "C:\workspaces\Virtual\iso\Win11_25H2_English_x64_v2.iso"
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\vm-setup.ps1 -ISOPath $iso -VMRoot "C:\workspaces\Virtual\windows-vscode-copilot"
+   .\modules\700-copilot-inside-vm\tools\scripts\vm-setup.ps1 -ISOPath $iso -VMRoot "C:\workspaces\Virtual\windows-vscode-copilot"
    ```
 
 1. If an external switch already exists, pass it to the same command:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\vm-setup.ps1 -ISOPath $iso -VMRoot "C:\workspaces\Virtual\windows-vscode-copilot" -SwitchName "Real-Internet"
+   .\modules\700-copilot-inside-vm\tools\scripts\vm-setup.ps1 -ISOPath $iso -VMRoot "C:\workspaces\Virtual\windows-vscode-copilot" -SwitchName "Real-Internet"
    ```
 
 1. Open Hyper-V Manager and verify that `WinDev-VSCode` is Generation 2, powered off, and configured with Secure Boot. The recorded VM view is shown below.
 
-   ![Generation 2 VM overview](./screenshots/enable-tpm/1.png)
+   ![Generation 2 VM overview](./tools/img/01-vm-generation-2-settings.png)
 
 1. With the VM powered off, enable the virtual TPM:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\vm-enable-tpm.ps1 -VMName "WinDev-VSCode"
+   .\modules\700-copilot-inside-vm\tools\scripts\vm-enable-tpm.ps1 -VMName "WinDev-VSCode"
    ```
 
 1. If the command reports a security configuration problem, open VM Settings, select **Security**, enable **Trusted Platform Module**, and keep Secure Boot enabled with the **Microsoft Windows** template.
 
-   ![Hyper-V security and TPM settings](./screenshots/enable-tpm/2.png)
+   ![Hyper-V security and TPM settings](./tools/img/02-vm-security-tpm-settings.png)
 
 ### What Happened
 
@@ -95,13 +95,13 @@ Attach the VM to an external switch, start the installer, and complete Windows O
 1. Create or reuse the external switch and attach the VM. Replace `WiFi` with the adapter name from the previous command:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\setup-wifi.ps1 -VMName "WinDev-VSCode" -SwitchName "Real-Internet" -NetAdapterName "WiFi"
+   .\modules\700-copilot-inside-vm\tools\scripts\setup-wifi.ps1 -VMName "WinDev-VSCode" -SwitchName "Real-Internet" -NetAdapterName "WiFi"
    ```
 
 1. Start the VM and open VMConnect:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\vm-run.ps1 -VMName "WinDev-VSCode"
+   .\modules\700-copilot-inside-vm\tools\scripts\vm-run.ps1 -VMName "WinDev-VSCode"
    ```
 
 1. In the Windows installer, select Windows 11 Pro and complete the disk and account screens.
@@ -114,7 +114,7 @@ Attach the VM to an external switch, start the installer, and complete Windows O
 
 1. After the restart, choose **I don't have internet** and continue with the limited setup path. The recorded network screen is shown below.
 
-   ![Windows OOBE network screen](./screenshots/setup-windows/setup-wifi.png)
+   ![Windows OOBE network screen](./tools/img/03-windows-oobe-network.png)
 
 ### What Happened
 
@@ -129,7 +129,7 @@ Set the guest execution policy for the current user, install Node.js and Python,
 1. In the guest, open PowerShell and run:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\setup-windows.ps1
+   .\modules\700-copilot-inside-vm\tools\scripts\setup-windows.ps1
    ```
 
 1. Install Node.js and Python from approved sources. Enable the Python installer's long-path option when it is offered.
@@ -137,7 +137,7 @@ Set the guest execution policy for the current user, install Node.js and Python,
 1. Configure the user environment variables using the actual installation directories:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\setup-tool-paths.ps1 -NodeHome "C:\workspaces\tools\nodejs" -PythonHome "C:\workspaces\tools\Python"
+   .\modules\700-copilot-inside-vm\tools\scripts\setup-tool-paths.ps1 -NodeHome "C:\workspaces\tools\nodejs" -PythonHome "C:\workspaces\tools\Python"
    ```
 
 1. Open a new guest terminal and verify:
@@ -164,7 +164,7 @@ Install VS Code and the GitHub Copilot extension, launch VS Code with the captur
 1. Launch VS Code with the custom guest profile directories:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\setup-vscode.ps1 -CodePath "C:\workspaces\tools\VSCode-win32-x64-1.138.0\Code.exe" -UserDataDir "C:\workspaces\tools\vscode-settings\data" -ExtensionsDir "C:\workspaces\tools\vscode-settings\extensions"
+   .\modules\700-copilot-inside-vm\tools\scripts\setup-vscode.ps1 -CodePath "C:\workspaces\tools\VSCode-win32-x64-1.138.0\Code.exe" -UserDataDir "C:\workspaces\tools\vscode-settings\data" -ExtensionsDir "C:\workspaces\tools\vscode-settings\extensions"
    ```
 
 1. In the Copilot sign-in dialog, choose **Continue with GitHub**. If the URL-handler flow does not complete, use the device-code option and open `https://github.com/login/device` in a browser.
@@ -173,16 +173,16 @@ Install VS Code and the GitHub Copilot extension, launch VS Code with the captur
 
 1. Use the following visual checkpoints to compare the flow without copying any redacted value:
 
-   ![Copilot sign-in dialog](./screenshots/setup-vscode/1.png)
-   ![Alternative URL-handler prompt](./screenshots/setup-vscode/2.png)
-   ![Device-code alternative prompt](./screenshots/setup-vscode/3.png)
-   ![VS Code one-time code prompt](./screenshots/setup-vscode/4.png)
-   ![Browser authorization handoff](./screenshots/setup-vscode/5.png)
-   ![GitHub account selection](./screenshots/setup-vscode/6.png)
-   ![GitHub device-code page](./screenshots/setup-vscode/7.png)
-   ![GitHub device code entered](./screenshots/setup-vscode/8.png)
-   ![GitHub permission review](./screenshots/setup-vscode/9.png)
-   ![Successful VS Code device connection](./screenshots/setup-vscode/10.png)
+   ![Copilot sign-in dialog](./tools/img/04-vscode-github-sign-in.png)
+   ![Alternative URL-handler prompt](./tools/img/05-vscode-url-handler-prompt.png)
+   ![Device-code alternative prompt](./tools/img/06-vscode-device-code-option.png)
+   ![VS Code one-time code prompt](./tools/img/07-vscode-device-code-dialog.png)
+   ![Browser authorization handoff](./tools/img/08-vscode-browser-handoff.png)
+   ![GitHub account selection](./tools/img/09-vscode-github-account-selection.png)
+   ![GitHub device-code page](./tools/img/10-vscode-device-code-page.png)
+   ![GitHub device code entered](./tools/img/11-vscode-device-code-entered.png)
+   ![GitHub permission review](./tools/img/12-vscode-permission-review.png)
+   ![Successful VS Code device connection](./tools/img/13-vscode-sign-in-success.png)
 
 ### What Happened
 
@@ -204,15 +204,15 @@ Authenticate the optional Copilot CLI separately from the VS Code extension. The
 
 1. Choose `GitHub.com`, choose **Sign in with a device code**, and follow the device URL displayed by the CLI. The code is intentionally redacted in the evidence and must never be copied into project files.
 
-   ![Copilot CLI device code and browser URL](./screenshots/setup-vscode/11.png)
+   ![Copilot CLI device code and browser URL](./tools/img/14-copilot-cli-device-code.png)
 
 1. On the GitHub page, review the requesting application and the additional permissions. Authorize only when the account, device, and organization access are expected.
 
-   ![Copilot CLI additional permissions](./screenshots/setup-vscode/12.png)
+   ![Copilot CLI additional permissions](./tools/img/15-copilot-cli-permissions-review.png)
 
 1. Return to the CLI and verify the signed-in confirmation before using it for work.
 
-   ![Copilot CLI signed in successfully](./screenshots/setup-vscode/13.png)
+   ![Copilot CLI signed in successfully](./tools/img/16-copilot-cli-sign-in-success.png)
 
 ### What Happened
 
@@ -227,21 +227,21 @@ Create a 5 GB expandable NTFS VHDX on the host, encrypt it with BitLocker, and k
 1. On the host, create and mount the VHDX as `X:`:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\setup-share-folder.ps1 -VHDPath "C:\workspaces\Virtual\iso\projects_share.vhdx" -DriveLetter "X" -SizeMB 5000 -VolumeLabel "AI-Projects"
+   .\modules\700-copilot-inside-vm\tools\scripts\setup-share-folder.ps1 -VHDPath "C:\workspaces\Virtual\iso\projects_share.vhdx" -DriveLetter "X" -SizeMB 5000 -VolumeLabel "AI-Projects"
    ```
 
 1. Enable BitLocker and enter the password interactively:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\enable-share-bitlocker.ps1 -DriveLetter "X" -EnableAutoUnlock
+   .\modules\700-copilot-inside-vm\tools\scripts\enable-share-bitlocker.ps1 -DriveLetter "X" -EnableAutoUnlock
    ```
 
 1. Store the recovery key in a separate secure location. Do not put the password or recovery key in Git.
 
 1. If policy prevents the PowerShell cmdlet path, use the recorded BitLocker UI flow:
 
-   ![BitLocker unlock method](./screenshots/setup-workspace-share/2.png)
-   ![BitLocker password and automatic unlock](./screenshots/setup-workspace-share/3.png)
+   ![BitLocker unlock method](./tools/img/22-bitlocker-unlock-method.png)
+   ![BitLocker password and automatic unlock](./tools/img/23-bitlocker-password-auto-unlock.png)
 
 ### What Happened
 
@@ -255,23 +255,23 @@ Enable Enhanced Session Mode, save VMConnect connection settings, select local r
 
 1. On the host, open Hyper-V Settings and select **Enhanced Session Mode** under **User**. Enable **Use enhanced session mode** and apply the setting.
 
-   ![Enable Hyper-V Enhanced Session Mode](./screenshots/setup-workspace-share/0_3.png)
+   ![Enable Hyper-V Enhanced Session Mode](./tools/img/19-hyperv-enhanced-session-mode.png)
 
 1. Start VMConnect and open its connection options before connecting. On the display page, choose the guest display size.
 
-   ![VMConnect display settings](./screenshots/setup-workspace-share/0_1.png)
+   ![VMConnect display settings](./tools/img/17-vmconnect-display-settings.png)
 
 1. Enable **Save my settings for this virtual machine** so the resource selections are retained for the next connection.
 
-   ![Save VMConnect settings](./screenshots/setup-workspace-share/0_2.png)
+   ![Save VMConnect settings](./tools/img/18-vmconnect-save-settings.png)
 
 1. Open **Local Resources** and review the redirected sound, printer, clipboard, and advanced resource controls. Select **Advanced** when you need to choose drives.
 
-   ![VMConnect local resources](./screenshots/setup-workspace-share/0_4.png)
+   ![VMConnect local resources](./tools/img/20-vmconnect-local-resources.png)
 
 1. In the advanced local-resource list, select the host `AI-Projects (X:)` drive and connect to the VM.
 
-   ![Select the host workspace drive](./screenshots/setup-workspace-share/1.png)
+   ![Select the host workspace drive](./tools/img/21-vmconnect-drive-selection.png)
 
 1. In the guest, verify the redirected UNC path:
 
@@ -293,20 +293,20 @@ Configure Git for the redirected UNC path, clone the course repository, and appr
 1. In the guest, configure Git and clone the repository:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\setup-git-for-vhd.ps1 -RepositoryUrl "https://github.com/codenjoyme/vibecoding-training.git" -DestinationPath "\\tsclient\X\vibecoding-training"
+   .\modules\700-copilot-inside-vm\tools\scripts\setup-git-for-vhd.ps1 -RepositoryUrl "https://github.com/codenjoyme/vibecoding-training.git" -DestinationPath "\\tsclient\X\vibecoding-training"
    ```
 
 1. When VS Code asks whether the `tsclient` host is allowed, choose **Allow** only for the intended redirected drive.
 
-   ![Allow the redirected tsclient host](./screenshots/setup-workspace-share/5.png)
+   ![Allow the redirected tsclient host](./tools/img/25-vscode-tsclient-allow.png)
 
 1. When VS Code asks whether to trust the authors, choose **Trust Folder & Continue** only after confirming the repository and source.
 
-   ![Trust the shared repository](./screenshots/setup-workspace-share/6.png)
+   ![Trust the shared repository](./tools/img/26-vscode-folder-trust.png)
 
 1. Open the repository and verify that the Copilot Chat view can read it.
 
-   ![Repository open with Copilot Chat](./screenshots/setup-workspace-share/7.png)
+   ![Repository open with Copilot Chat](./tools/img/27-shared-workspace-open.png)
 
 ### What Happened
 
@@ -339,7 +339,7 @@ Verify the VM, TPM, network, BitLocker volume, redirected repository, and develo
 1. Create a named checkpoint from a stable VM state:
 
    ```powershell
-   .\modules\700-copilot-inside-vm\tools\skill\scripts\vm-snapshot.ps1 -VMName "WinDev-VSCode" -UserComment "Fresh_Install"
+   .\modules\700-copilot-inside-vm\tools\scripts\vm-snapshot.ps1 -VMName "WinDev-VSCode" -UserComment "Fresh_Install"
    ```
 
 1. Keep the custom VS Code profile on the guest until VS Code is fully closed and a separate migration plan exists. Moving it to the shared VHDX is outside this module's verified path.

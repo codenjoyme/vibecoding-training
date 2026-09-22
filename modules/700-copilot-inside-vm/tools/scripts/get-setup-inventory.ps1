@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$SetupPath = (Join-Path $PSScriptRoot "..\..\setup"),
+    [string]$SetupPath = (Join-Path $PSScriptRoot "..\..\..\..\requests\bp\work\700-copilot-inside-vm\setup"),
     [string]$OutputPath = (Join-Path $PSScriptRoot "..\SETUP-INVENTORY.md")
 )
 
