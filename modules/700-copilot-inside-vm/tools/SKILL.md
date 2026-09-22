@@ -6,7 +6,7 @@ version: 1.0.0
 
 # Set up GitHub Copilot inside a Hyper-V VM
 
-This skill reconstructs the working setup recorded in `../../../requests/bp/work/700-copilot-inside-vm/setup/`: a Generation 2 Windows 11 Pro guest, Hyper-V on the host, an external network switch, VS Code with GitHub Copilot, a custom VS Code data directory, and a BitLocker-protected VHDX exposed to the guest through VMConnect Enhanced Session Mode.
+This skill reconstructs the captured setup: a Generation 2 Windows 11 Pro guest, Hyper-V on the host, an external network switch, VS Code with GitHub Copilot, a custom VS Code data directory, and a BitLocker-protected VHDX exposed to the guest through VMConnect Enhanced Session Mode. The retained visual evidence is in [tools/img](./img), and the reproducible payload is in [tools/scripts](./scripts).
 
 Run steps marked **Host** in an elevated PowerShell on the physical Windows machine and steps marked **Guest** in the Windows 11 VM. Replace example paths and account-specific values before running commands. Never put BitLocker passwords, GitHub device codes, recovery keys, or access tokens in a script or in this document.
 
@@ -16,14 +16,14 @@ All files had the same filesystem `CreationTime` (`2026-09-22 01:38:19`) because
 
 | Order | Artifact | Last modified |
 | ---: | --- | --- |
-| 1 | [setup/vm-run.ps1](../../../requests/bp/work/700-copilot-inside-vm/setup/vm-run.ps1) | 2026-09-21 21:40:08 |
-| 2 | [setup/vm-setup.ps1](../../../requests/bp/work/700-copilot-inside-vm/setup/vm-setup.ps1) | 2026-09-21 21:54:55 |
-| 3 | [setup/enable-tpm/vm-enable-tpm(not-works).ps1](../../../requests/bp/work/700-copilot-inside-vm/setup/enable-tpm/vm-enable-tpm%28not-works%29.ps1) | 2026-09-21 21:55:56 |
+| 1 | [setup/vm-run.ps1](./scripts/vm-run.ps1) | 2026-09-21 21:40:08 |
+| 2 | [setup/vm-setup.ps1](./scripts/vm-setup.ps1) | 2026-09-21 21:54:55 |
+| 3 | [setup/enable-tpm/vm-enable-tpm(not-works).ps1](./scripts/vm-enable-tpm.ps1) | 2026-09-21 21:55:56 |
 | 4 | [setup/enable-tpm/1.png](./img/01-vm-generation-2-settings.png) | 2026-09-21 21:59:53 |
 | 5 | [setup/enable-tpm/2.png](./img/02-vm-security-tpm-settings.png) | 2026-09-21 22:00:51 |
-| 6 | [setup/vm-snapshot.ps1](../../../requests/bp/work/700-copilot-inside-vm/setup/vm-snapshot.ps1) | 2026-09-21 22:05:25 |
+| 6 | [setup/vm-snapshot.ps1](./scripts/vm-snapshot.ps1) | 2026-09-21 22:05:25 |
 | 7 | [setup/setup-windows/setup-wifi.png](./img/03-windows-oobe-network.png) | 2026-09-21 22:14:58 |
-| 8 | [setup/setup-windows/setup-wifi.txt](../../../requests/bp/work/700-copilot-inside-vm/setup/setup-windows/setup-wifi.txt) | 2026-09-21 22:34:43 |
+| 8 | [setup/setup-windows/setup-wifi.txt](./scripts/setup-wifi.ps1) | 2026-09-21 22:34:43 |
 | 9 | [setup/setup-vscode/1.png](./img/04-vscode-github-sign-in.png) | 2026-09-21 23:31:12 |
 | 10 | [setup/setup-vscode/2.png](./img/05-vscode-url-handler-prompt.png) | 2026-09-21 23:31:54 |
 | 11 | [setup/setup-vscode/3.png](./img/06-vscode-device-code-option.png) | 2026-09-21 23:32:24 |
@@ -34,18 +34,18 @@ All files had the same filesystem `CreationTime` (`2026-09-22 01:38:19`) because
 | 16 | [setup/setup-vscode/8.png](./img/11-vscode-device-code-entered.png) | 2026-09-21 23:36:05 |
 | 17 | [setup/setup-vscode/9.png](./img/12-vscode-permission-review.png) | 2026-09-21 23:36:14 |
 | 18 | [setup/setup-vscode/10.png](./img/13-vscode-sign-in-success.png) | 2026-09-21 23:36:21 |
-| 19 | [setup/setup-vscode/setup-vscode.txt](../../../requests/bp/work/700-copilot-inside-vm/setup/setup-vscode/setup-vscode.txt) | 2026-09-21 23:48:23 |
-| 20 | [setup/hyperv-setup.ps1](../../../requests/bp/work/700-copilot-inside-vm/setup/hyperv-setup.ps1) | 2026-09-21 23:50:26 |
-| 21 | [setup/setup-windows/setup-windows.txt](../../../requests/bp/work/700-copilot-inside-vm/setup/setup-windows/setup-windows.txt) | 2026-09-22 00:23:14 |
+| 19 | [setup/setup-vscode/setup-vscode.txt](./scripts/setup-vscode.ps1) | 2026-09-21 23:48:23 |
+| 20 | [setup/hyperv-setup.ps1](./scripts/hyperv-setup.ps1) | 2026-09-21 23:50:26 |
+| 21 | [setup/setup-windows/setup-windows.txt](./scripts/setup-windows.ps1) | 2026-09-22 00:23:14 |
 | 22 | [setup/setup-workspace-share/1.png](./img/21-vmconnect-drive-selection.png) | 2026-09-22 01:04:43 |
 | 23 | [setup/setup-workspace-share/2.png](./img/22-bitlocker-unlock-method.png) | 2026-09-22 01:07:34 |
 | 24 | [setup/setup-workspace-share/3.png](./img/23-bitlocker-password-auto-unlock.png) | 2026-09-22 01:08:12 |
 | 25 | [setup/setup-workspace-share/4.png](./img/24-git-clone-redirected-share.png) | 2026-09-22 01:10:00 |
-| 26 | [setup/setup-workspace-share/setup-share-folder.ps1](../../../requests/bp/work/700-copilot-inside-vm/setup/setup-workspace-share/setup-share-folder.ps1) | 2026-09-22 01:12:15 |
+| 26 | [setup/setup-workspace-share/setup-share-folder.ps1](./scripts/setup-share-folder.ps1) | 2026-09-22 01:12:15 |
 | 27 | [setup/setup-workspace-share/5.png](./img/25-vscode-tsclient-allow.png) | 2026-09-22 01:24:26 |
 | 28 | [setup/setup-workspace-share/6.png](./img/26-vscode-folder-trust.png) | 2026-09-22 01:26:19 |
 | 29 | [setup/setup-workspace-share/7.png](./img/27-shared-workspace-open.png) | 2026-09-22 01:27:01 |
-| 30 | [setup/setup-workspace-share/setup-git-for-vhd.txt](../../../requests/bp/work/700-copilot-inside-vm/setup/setup-workspace-share/setup-git-for-vhd.txt) | 2026-09-22 01:30:31 |
+| 30 | [setup/setup-workspace-share/setup-git-for-vhd.txt](./scripts/setup-git-for-vhd.ps1) | 2026-09-22 01:30:31 |
 | 31 | [setup/setup-workspace-share/0_3.png](./img/19-hyperv-enhanced-session-mode.png) | 2026-09-22 09:34:49 |
 | 32 | [setup/setup-workspace-share/0_1.png](./img/17-vmconnect-display-settings.png) | 2026-09-22 09:35:33 |
 | 33 | [setup/setup-workspace-share/0_2.png](./img/18-vmconnect-save-settings.png) | 2026-09-22 09:36:33 |
@@ -70,7 +70,6 @@ The scripts below are the reproducible form of the original `.ps1` files and the
 - [setup-share-folder.ps1](./scripts/setup-share-folder.ps1) creates and mounts the expandable NTFS VHDX.
 - [enable-share-bitlocker.ps1](./scripts/enable-share-bitlocker.ps1) encrypts the mounted share and optionally enables host auto-unlock without storing the password.
 - [setup-git-for-vhd.ps1](./scripts/setup-git-for-vhd.ps1) applies the UNC-share Git setting and clones the course repository.
-- [get-setup-inventory.ps1](./scripts/get-setup-inventory.ps1) regenerates a timestamped Markdown inventory when the evidence folder changes.
 
 ## 0. Prepare the host
 
@@ -123,7 +122,7 @@ The helper creates the 60 GB VHDX, Generation 2 VM, four virtual processors, dyn
 .\modules\700-copilot-inside-vm\tools\scripts\vm-enable-tpm.ps1 -VMName "WinDev-VSCode"
 ```
 
-The important ordering is to create a local key protector before calling `Enable-VMTPM`. The original file is named [vm-enable-tpm(not-works).ps1](../../../requests/bp/work/700-copilot-inside-vm/setup/enable-tpm/vm-enable-tpm%28not-works%29.ps1); use the corrected helper in this skill because it checks and creates the key protector first.
+The important ordering is to create a local key protector before calling `Enable-VMTPM`. The original failed attempt is preserved in the development log; use the corrected helper in this skill because it checks and creates the key protector first.
 
 - **Host:** If the cmdlet path fails, open VM Settings, select **Security**, enable **Trusted Platform Module**, keep **Secure Boot** enabled with the **Microsoft Windows** template, and apply the change. The recorded security page is [enable-tpm/2.png](./img/02-vm-security-tpm-settings.png).
 
@@ -361,12 +360,3 @@ The following screenshots were reviewed and are retained as visual checkpoints; 
 - [setup-workspace-share/6.png](./img/26-vscode-folder-trust.png) shows VS Code asking whether to trust the authors of the shared folder.
 - [setup-workspace-share/7.png](./img/27-shared-workspace-open.png) shows the final repository open in VS Code with Copilot Chat available.
 
-## Regenerate the artifact inventory
-
-Run this from the repository root whenever files are added to `setup/`:
-
-```powershell
-.\modules\700-copilot-inside-vm\tools\scripts\get-setup-inventory.ps1
-```
-
-The generated [SETUP-INVENTORY.md](./SETUP-INVENTORY.md) is a local report and can be refreshed without changing the setup workflow.
