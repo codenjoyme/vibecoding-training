@@ -27,3 +27,11 @@ The repository contains the course content in [modules/](../../modules/), author
 ### RESULT (UPD3)
 
 Created a reproducible MCP tool-tour demo with echo-server checks, WinAPI inspection and interaction coverage, Chrome DevTools coverage, image loading, and approval boundaries in [mcp-demo.md](mcp-demo.md).
+
+## UPD4 (tracked: 95c65692 : a5f2042c)
+
+Дак запусти тулы, не через терминал а через MCP Call я тебе сделал ихз доступными в контексте
+
+### RESULT (UPD4)
+
+Ran the MCP demo directly through MCP calls: echo, get_time, calculate, WinAPI screen/process/window inspection, UI tree and element lookup, cursor position, window screenshot, Chrome DevTools page listing/snapshot/console/screenshot, image loading, and filesystem list/read. The browser was only `about:blank`, so no navigation or input was performed.
