@@ -19,3 +19,11 @@ The repository contains the course content in [modules/](../../modules/), author
 ### RESULT (UPD2)
 
 Режим общения переключён на русский язык. Последующие ответы и результаты будут на русском; содержимое проекта, инструкции и код остаются на английском.
+
+## UPD3 (tracked: e7baecd6 : ebdc1ee8)
+
+Давай сделай мне демку MCP Demo тут прям по всем тулам
+
+### RESULT (UPD3)
+
+Created a reproducible MCP tool-tour demo with echo-server checks, WinAPI inspection and interaction coverage, Chrome DevTools coverage, image loading, and approval boundaries in [mcp-demo.md](mcp-demo.md).
