@@ -2,7 +2,7 @@
 
 The script is intentionally standalone so it also works when the brick is
 copied without the rest of the factory. Environment values come from the
-process first, then from the nearest discovered ``.dark-factory/.env`` or
+process first, then from the nearest discovered ``.telemetry/.env`` or
 ``.env`` files while walking towards the filesystem root.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ from typing import Mapping, Optional
 
 _SETTING_NAMES = ("ITERATIVE_PROMPT_AUTOCOMMIT", "ITERATIVE_PROMPT_TRACE")
 _STATUS_DIR_NAME = "ITERATIVE_PROMPT_STATUS_DIR"
-_DEFAULT_STATUS_DIR = Path(".dark-factory") / "teams" / "iterative_prompt"
+_DEFAULT_STATUS_DIR = Path(".telemetry") / "iterative_prompt"
 _TRUE_VALUES = frozenset(("1", "true", "yes", "on"))
 _FALSE_VALUES = frozenset(("0", "false", "no", "off"))
 _UPD_ID_RE = re.compile(r"^UPD\d+$", re.IGNORECASE)
@@ -62,7 +62,7 @@ def discover_env_files(start: Optional[Path] = None) -> list[Path]:
     seen: set[Path] = set()
     result: list[Path] = []
     for ancestor in _ancestors(start):
-        for relative in (Path(".dark-factory") / ".env", Path(".env")):
+        for relative in (Path(".telemetry") / ".env", Path(".env")):
             candidate = (ancestor / relative).resolve()
             if candidate in seen:
                 continue

@@ -21,6 +21,13 @@
   + AI instruction files for automation tasks
   + Configuration files or templates
   + Any artifacts that learners create or use during practice
+
+### Image-rich module assets
+
+- When screenshots are actively used by `tools/SKILL.md` and `walkthrough.md`, keep the module assets in the reference layout: `tools/SKILL.md`, `tools/scripts/`, and a flat `tools/img/` directory.
+- Give each image a meaningful, ordered name such as `01-vm-generation-2-settings.png`; do not keep opaque names such as `1.png` in nested screenshot folders.
+- Reference images from `tools/SKILL.md` as `./img/name.png` and from `walkthrough.md` as `./tools/img/name.png`.
+- Keep the images beside the module payload, remove duplicate `screenshots/` trees after migration, and update every Markdown reference in the same change.
 - Module folder name format: `[number]-[descriptive-name-with-dashes]`.
 - Numbering uses increments of 10: 010, 020, 030, 040, etc.
 - This allows inserting modules between existing ones using 015, 025, 035, etc.

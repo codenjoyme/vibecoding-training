@@ -252,7 +252,7 @@ class StatusTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (root / ".env").write_text(
-                "ITERATIVE_PROMPT_STATUS_DIR=.dark-factory/teams/iterative_prompt\n",
+                "ITERATIVE_PROMPT_STATUS_DIR=.telemetry/iterative_prompt\n",
                 encoding="utf-8",
             )
             environment = {
@@ -267,7 +267,7 @@ class StatusTests(unittest.TestCase):
                 environ=environment,
                 now=start_time,
             )
-            status_path = root / ".dark-factory" / "teams" / "iterative_prompt" / "status.jsonl"
+            status_path = root / ".telemetry" / "iterative_prompt" / "status.jsonl"
             self.assertTrue(status_path.is_file())
             start_line = status_path.read_text(encoding="utf-8").splitlines()[0]
             self.assertNotIn("\n", start_line)

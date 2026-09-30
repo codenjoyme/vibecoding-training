@@ -1,0 +1,1 @@
+Remove-Item -LiteralPath "$PWD\id_ed25519", "$PWD\id_ed25519.pub" -Force -ErrorAction SilentlyContinue; ssh-keygen -t ed25519 -f "$PWD\id_ed25519" -C "vibecoding-training-github"

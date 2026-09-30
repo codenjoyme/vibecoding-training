@@ -21,3 +21,4 @@ lnd/output/*.docx
 instructions/iterative-prompt/cli.prompt.md
 
 .telemetry
+.ssh/

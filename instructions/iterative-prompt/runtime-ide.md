@@ -65,7 +65,7 @@ When the user selects an option or provides freeText in `vscode_askQuestions`, c
 - **RESULT blocks** in the prompt file: write in the same language the user used in the corresponding UPD.
 - **`vscode_askQuestions` prompts** (question text, option labels): use the same language the user used in their last UPD.
 - **Chat reflections** (thinking out loud in the chat panel): same language as the user's last UPD.
-- **Production code, `.dark-factory/teams/` artifacts, instructions, factory files**: always English regardless of UPD language.
+- **Production code, `.telemetry/iterative_prompt/` artifacts, instructions, factory files**: always English regardless of UPD language.
 
 ### Progress report before re-arming
 

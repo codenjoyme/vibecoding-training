@@ -88,13 +88,13 @@ The correct order is:
 
 ### Runtime status and settings
 
-The runtime settings are `ITERATIVE_PROMPT_AUTOCOMMIT`, `ITERATIVE_PROMPT_TRACE`, and `ITERATIVE_PROMPT_STATUS_DIR`. The first two default to `true`; `ITERATIVE_PROMPT_STATUS_DIR` defaults to `.dark-factory/teams/iterative_prompt` when no environment file overrides it. [`.env.example`](.env.example) documents safe defaults for a standalone course checkout.
+The runtime settings are `ITERATIVE_PROMPT_AUTOCOMMIT`, `ITERATIVE_PROMPT_TRACE`, and `ITERATIVE_PROMPT_STATUS_DIR`. The first two default to `true`; `ITERATIVE_PROMPT_STATUS_DIR` defaults to `.telemetry/iterative_prompt` when no environment file overrides it. [`.env.example`](.env.example) documents safe defaults for a standalone course checkout.
 
 ```bash
 cp iterative-prompt/.env.example .env   # standalone source checkout
 ```
 
-The settings are resolved with process environment values first, then `.dark-factory/.env` and `.env` files discovered from the current directory towards its parents; a closer file wins. Relative `ITERATIVE_PROMPT_STATUS_DIR` values are resolved from the status command's working directory. In a standalone checkout, copy [`.env.example`](.env.example) to the workspace `.env`; keep the real file local because it is ignored by Git.
+The settings are resolved with process environment values first, then `.telemetry/.env` and `.env` files discovered from the current directory towards its parents; a closer file wins. Relative `ITERATIVE_PROMPT_STATUS_DIR` values are resolved from the status command's working directory. In a standalone checkout, copy [`.env.example`](.env.example) to the workspace `.env`; keep the real file local because it is ignored by Git.
 
 `status.py` prints the resolved settings, the current UTC timestamp, the latest commit for every repository found from the working directory to its parents, and a short hash derived only from the `timestamp`, `helm-log`, and `upd-id` fields. The git snapshot remains informational and does not affect the hash, so it stays stable across a commit. Its stdout is human-readable UTF-8 JSON with two-space indentation and a final newline. It always prints the payload so a disabled trace is visible as `"trace": false`.
 Status payloads and JSONL records use the canonical key order `status`, `upd-id`, `helm-name`, then the remaining fields. `helm-name` contains every path component below the nearest directory named `work`, joined with `_`, plus the helm-log file name without `.prompt.md`: `.../work/iterative-prompt/main.prompt.md` becomes `iterative-prompt_main`, and `.../work/tokenomics/reference1/main.prompt.md` becomes `tokenomics_reference1_main`. If no `work` directory is present, it falls back to the immediate-folder format. To migrate an existing status log without changing its timestamps or hashes, run `status.py --migrate` from the workspace root.
