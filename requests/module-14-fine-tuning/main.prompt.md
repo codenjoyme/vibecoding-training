@@ -93,9 +93,9 @@ Thank you!
    ![Create repository](img/module-03/30-create-repository.png)
 ```
 Вот тут надо сделать 2 развилки, либо личный репозиторий использовать (но тогда на нем должен быть куплена подписка), либо корпоративный. 
-1. В случае корпоративного надо залогиниться под другим юзером (картинка ![alt text](img/image1.png)).
-2. Потом на страничке `https://github.com/login` надо будет выбрать `name-surname_company`, например `Stiven-Pupkin_epam`. Тут важно, не `name_surname@company.com` не `name_surname` а именно с `_company` (картинка ![alt text](img/image2.png))
-3. так Github редиректнет вас на SSO (картинка ![alt text](img/image3.png)) компании, где надо будет залогиниться как привычно 
+1. В случае корпоративного надо залогиниться под другим юзером (картинка ![alt text](../../lnd/output/img/module-03/30-1-github-account-switcher.png)).
+2. Потом на страничке `https://github.com/login` надо будет выбрать `name-surname_company`, например `Stiven-Pupkin_epam`. Тут важно, не `name_surname@company.com` не `name_surname` а именно с `_company` (картинка ![alt text](../../lnd/output/img/module-03/30-2-corporate-github-login.png))
+3. так Github редиректнет вас на SSO (картинка ![alt text](../../lnd/output/img/module-03/30-3-corporate-sso.png)) компании, где надо будет залогиниться как привычно
 4. После успешного входа вы будете перенаправлены обратно на GitHub под корпоративным аккаунтом.
 5. Затем вам надо запросить необходимо добавиться в DL `Org VibeCoding B Track`. Делается это через `https://support.epam.com/ess?id=sc_cat_item_guide&sys_id=fd616d9c476f5958ed13b2bd436d43d4&table=sc_cat_item&searchTerm=DL`
 Choose: 
@@ -108,8 +108,8 @@ Choose:
   - Press: Add
 + Keep Informed: Oleksandr Baglai
 + Press: Submit
-(кантинки ![alt text](img/image4.png) ![alt text](img/image5.png))
-6. После аппрува у вас появится возможность добавлять репозитории под корпоративной учеткой. Вначале кликаем на иконку создать (картинка ![alt text](img/image6.png)) и далее выбрать как `Owner` опцию `EPAM-EDU-B` (картинка ![alt text](img/image7.png))
+(кантинки ![alt text](../../lnd/output/img/module-03/30-4-add-org-group-member.png) ![alt text](../../lnd/output/img/module-03/30-5-submit-org-group-request.png))
+6. После аппрува у вас появится возможность добавлять репозитории под корпоративной учеткой. Вначале кликаем на иконку создать (картинка ![alt text](../../lnd/output/img/module-03/30-6-new-repository-menu.png)) и далее выбрать как `Owner` опцию `EPAM-EDU-B` (картинка ![alt text](../../lnd/output/img/module-03/30-7-select-epam-edu-b-owner.png))
 
 Добавь это все в модуль [text](../../lnd/output/module-03-version-control-git.md), в место картинки ![alt text](../../lnd/output/img/module-03/30-create-repository.png) через инструкцию [generate-lnd-modules.agent.md](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/lnd/generate-lnd-modules.agent.md). Индексацию и именование картинок делай в соответствии с [text](../../instructions/lnd/organize-module-images.agent.md) индекс бери `30-1-...` `30-2-...` и так далее. Перед тем как мы начнем, нгапиши план действий, чтобы я понля что ты все делаешь верно.
 
@@ -125,3 +125,16 @@ Choose:
 6. Написать пояснения на английском в формате LND, оставить страницу `Optional`, сохранить локальный путь прохождения Module 03 и требование дождаться аппрува только для корпоративного владельца. Затем проверить ссылки на все семь картинок, Markdown-ссылки на URL, формулировки аккаунта/подписки и выполнить `git diff --check` для целевого LND-файла.
 
 **До начала редактирования прошу подтвердить план.** Также учту два уточнения: в примере username есть расхождение `_company`/`_epam`, а платная лицензия `Copilot` не должна выглядеть обязательной для самого создания GitHub-репозитория.
+
+## UPD3 (tracked: 970a14ec : 5ca9d6da)
+
+Давай делать с `stiven-pupkin_epam`, на скриншоте пусть остается `Stiven-Pupkin_company`. Все как ты сказал.
+Картинки забирай отсюда git mv в новое место где они должны быть. А тут поменяй пути к ним.
+
+### RESULT (UPD3)
+
+В [LND Module 03](../../lnd/output/module-03-version-control-git.md#L249-L308) обновлена необязательная страница `Push to GitHub`: добавлены личный и корпоративный сценарии, пояснение что подписка `GitHub Copilot` не нужна для создания репозитория, корпоративный логин `stiven-pupkin_epam` с сохранённым скриншотом `Stiven-Pupkin_company`, заявка на членство в `Org VibeCoding B Track` через Support Portal, ожидание аппрува и выбор `EPAM-EDU-B` как `Owner`. При отсутствии доступа ученик может продолжить локальную практику.
+
+Семь скриншотов перемещены командой `git mv` в LND-папку и ссылки обновлены в уроке и этом prompt-файле: [30-1-github-account-switcher.png](../../lnd/output/img/module-03/30-1-github-account-switcher.png), [30-2-corporate-github-login.png](../../lnd/output/img/module-03/30-2-corporate-github-login.png), [30-3-corporate-sso.png](../../lnd/output/img/module-03/30-3-corporate-sso.png), [30-4-add-org-group-member.png](../../lnd/output/img/module-03/30-4-add-org-group-member.png), [30-5-submit-org-group-request.png](../../lnd/output/img/module-03/30-5-submit-org-group-request.png), [30-6-new-repository-menu.png](../../lnd/output/img/module-03/30-6-new-repository-menu.png), [30-7-select-epam-edu-b-owner.png](../../lnd/output/img/module-03/30-7-select-epam-edu-b-owner.png). Существующий [30-create-repository.png](../../lnd/output/img/module-03/30-create-repository.png) сохранён.
+
+Проверено: все 40 ссылок на изображения в LND-модуле и все перемещённые ссылки в prompt разрешаются; старых `image1.png`–`image7.png` ссылок не осталось; `git diff --check` для LND-модуля проходит. Отдельный не относящийся к задаче `lnd/output/about.md` в изменения не включался.

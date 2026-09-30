@@ -248,39 +248,65 @@ You practiced recovering from an AI mistake using git checkout. You understand w
 
 ## Page 7: Push to `GitHub` (Optional)
 ### Background
-Pushing your repository to `GitHub` creates a remote backup. If your local machine has issues, your code is safe in the cloud. This step is optional but recommended — you will use `GitHub` features in later modules.
+Pushing your repository to `GitHub` creates a remote backup. This step is optional: you can complete the local `Git` practice without creating a remote repository. If you want a repository under the corporate organization, request the required group membership and wait for approval before creating or pushing to it. If access is pending, continue with the local exercises and return to this page later.
 
 ### Steps
-1. Go to [https://github.com/new](https://github.com/new) in your browser.
-2. Name the repository: `git-baby-steps-practice`.
-3. Choose Public or Private (your preference).
-4. Do NOT check "Initialize this repository" — you already have local files.
-5. Click Create repository.
+1. Choose which account will own your practice repository:
+   - **Personal account:** Use this option only if company policy allows it and the repository contains no confidential company code or data. Skip Steps 2–7 and continue at Step 8. Creating or pushing to a `GitHub` repository does not require a paid `GitHub Copilot` subscription; `GitHub Copilot` access is licensed separately.
+   - **Corporate account:** Use this option for a repository owned by the `EPAM-EDU-B` organization. Complete Steps 2–7 and wait for group-membership approval before creating the repository or performing organization actions that require write access.
+2. To use your corporate account, open the `GitHub` account menu and choose `Add account` (or switch to the corporate account if it is already listed).
 
-   ![Create repository](img/module-03/30-create-repository.png)
+   ![GitHub account menu with the Add account option](img/module-03/30-1-github-account-switcher.png)
 
-6. Ask the AI:
-   `I created a GitHub repo at 'https://github.com/[username]/git-baby-steps-practice.git'. How do I connect my local repository and push?`
-7. The AI will provide commands like:
+3. Open the [`GitHub` sign-in page](https://github.com/login) and enter your assigned corporate `GitHub` username, `stiven-pupkin_epam` for this training environment. Do not enter your email address or personal `GitHub` username. The supplied screenshot is retained as provided and displays `Stiven-Pupkin_company`; use the corporate username assigned to you if it differs.
+
+   ![GitHub sign-in page for a corporate account](img/module-03/30-2-corporate-github-login.png)
+
+4. Select `Sign in with your identity provider`, complete the company `SSO` sign-in with your usual corporate credentials, and return to `GitHub`.
+
+   ![Corporate single sign-on page](img/module-03/30-3-corporate-sso.png)
+
+5. Before creating a repository under the corporate organization or performing another action that requires organization write permissions, request membership in `Org VibeCoding B Track` through the [`Support Portal` group-membership request](https://support.epam.com/ess?id=sc_cat_item_guide&sys_id=fd616d9c476f5958ed13b2bd436d43d4&table=sc_cat_item&searchTerm=DL). Set `Request title` to `Group membership update`, select `I want to add or remove user to/from DG`, and choose `Add` under `Manage user membership in DG`.
+
+   ![Group-membership request options in the Support Portal](img/module-03/30-4-add-org-group-member.png)
+
+6. In the `Add Row` form, set `Group Name` to `Org VibeCoding B Track`, `Action type` to `Add`, and `User to be added/removed` to your name, then click `Add` to attach the membership request. Set `Keep Informed` to `Oleksandr Baglai`, complete any other required fields such as `Service Recipient` and `Contact person`, and click `Submit`.
+
+   ![Completed Support Portal request before submission](img/module-03/30-5-submit-org-group-request.png)
+
+7. Wait for the membership request to be approved. Do not try to create the corporate repository before approval. If the group is unavailable in the form or the request is still pending, continue with the local `Git` exercises and contact the course support contact; do not work around the restriction by choosing an unauthorized owner.
+8. After approval, sign in to the corporate account and open the `+` menu, then select `New repository`. If you chose a permitted personal account in Step 1, you can instead open the [`GitHub` new-repository page](https://github.com/new) while signed in to that account.
+
+   ![GitHub menu with New repository selected](img/module-03/30-6-new-repository-menu.png)
+
+9. In `Owner`, select your personal username for the personal route or `EPAM-EDU-B` for the approved corporate route. If `EPAM-EDU-B` is missing or disabled, stop and resolve the access request before continuing.
+
+   ![Owner selector showing EPAM-EDU-B](img/module-03/30-7-select-epam-edu-b-owner.png)
+
+   ![Repository creation form with the organization owner selector](img/module-03/30-create-repository.png)
+
+10. Name the repository `git-baby-steps-practice`. Choose a visibility option allowed by the selected account and company policy; do not publish company code or data in a personal repository. Do NOT check `Initialize this repository` — you already have local files. Click `Create repository`.
+11. Ask the AI:
+   `I created a GitHub repository named 'git-baby-steps-practice' under '[owner]'. How do I connect my local repository and push?`
+12. Replace `[owner]` with your personal username or `EPAM-EDU-B`, as appropriate. Review the URL and ask the AI to run commands like:
 ```
-   git remote add origin https://github.com/[username]/git-baby-steps-practice.git
+   git remote add origin https://github.com/[owner]/git-baby-steps-practice.git
    git branch -M main
    git push -u origin main
 ```
 
 ![List of commands](img/module-03/31-list-of-commands.png)
 
-8. Ask AI to `run the commands`. 
-9. When you run `git push` for the first time, a browser window will open asking you to sign in to `GitHub`. This is normal — `Git` uses `HTTPS` and handles authentication automatically via `Git Credential Manager` (included with `Git` for Windows and macOS). Just log in once and your credentials are saved for future pushes. No SSH keys or manual tokens are needed.
+13. Ask the AI to `run the commands`. When you run `git push` for the first time, a browser window may ask you to sign in to `GitHub`. Use the account that owns the repository or has write access to it; for `EPAM-EDU-B`, use the approved corporate account. `Git` uses `HTTPS` and handles authentication through `Git Credential Manager` (included with `Git` for Windows and macOS). If the push is denied, verify the signed-in account and approved organization membership before retrying.
 
    ![Choose the account](img/module-03/32-choose-the-account.png)
 
-10. Your code is now on `GitHub`.
+14. Your code is now on `GitHub`.
 
     ![Repo is on Github](img/module-03/33-repo-is-on-github.png)
 
 ### ✅ Result
-Your project is backed up to `GitHub`. You can continue making baby steps and push regularly.
+Your project is backed up to `GitHub` under an account you are authorized to use. If organization access is not yet approved, you can still complete the local `Git` practice and return to this optional step later.
 
 ## Summary
 Remember the scenario from the introduction — two hours of work destroyed by one careless AI refactoring? With the baby steps workflow, that situation is impossible. Every working change is staged, every complete feature is committed, and recovery is one command away.
