@@ -6,6 +6,7 @@ Imagine spending two hours building something that works perfectly — then aski
 This scenario happens to everyone who works with AI assistants without a safety net. `Git` is that safety net. It is a version control system that saves snapshots of your project at any point. If something goes wrong, you restore the last working snapshot in seconds.
 
 In this module, you will learn the "baby steps" methodology: make one small change, verify it works, save a snapshot, then move on. This approach keeps your working memory manageable and your project always recoverable. You will use `Git` for every subsequent module in this course.
+
 **Learning objectives.** Upon completion of this module, you will be able to:
 - Initialize a `Git` repository and configure your identity.
 - Apply the baby steps workflow: change → test → stage → commit.
