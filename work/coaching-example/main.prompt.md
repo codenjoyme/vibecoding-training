@@ -35,3 +35,16 @@ Created a reproducible MCP tool-tour demo with echo-server checks, WinAPI inspec
 ### RESULT (UPD4)
 
 Ran the MCP demo directly through MCP calls: echo, get_time, calculate, WinAPI screen/process/window inspection, UI tree and element lookup, cursor position, window screenshot, Chrome DevTools page listing/snapshot/console/screenshot, image loading, and filesystem list/read. The browser was only `about:blank`, so no navigation or input was performed.
+
+## UPD5 (tracked: e7f1ceab : a57e6f97)
+
+О чем проект вообще? 
+
+### RESULT (UPD5)
+
+**Vibecoding for Everyone** — это практический курс о том, как использовать ИИ-ассистентов в разработке. Цель — научиться не просто просить ИИ написать код, а ставить ему задачи, давать нужный контекст и проверять результат.
+
+Курс разбит на небольшие [модули](../../modules/module-catalog.md): от первых шагов с ассистентом в IDE до работы с Git, отладки, тестирования и подключения инструментов через MCP. В каждом модуле отрабатывается отдельный навык. ИИ-агент может провести тебя по упражнению прямо в IDE.
+
+[Демо MCP](mcp-demo.md) в этой папке — пример такой практики, а не весь проект. Если хочешь попробовать курс, начни с [быстрого старта](../../quickstart.md).
+
