@@ -9,7 +9,7 @@
 - When repeated tasks need reusable instructions
 - Markdown format for AI agents
 - IDE-agnostic instruction architecture (main.agent.md pattern)
-- SPR principle and when to split instructions
+- Single Responsibility Principle (SRP) and when to split instructions
 - Action verbs and naming conventions
 - Capturing session knowledge into instructions
 - Updating vs creating new instructions

@@ -139,7 +139,7 @@ your-project/
 
 **Prompt for AI:**
 ```
-Following instructions in ./instructions/creating-instructions.agent.md,
+Following the skill at ./instructions/creating-instructions/SKILL.md,
 create instruction for Python function creation with:
 - Type hints required
 - Docstring with examples
@@ -218,11 +218,14 @@ This file serves as catalog of all project instructions.
 **Pattern:**
 - One line per instruction
 - Brief description of what it covers
-- AI scans this on every prompt to find relevant instruction
+- Add `Keywords` to help the agent match a request to an entry
+- The agent uses the catalog to load only the relevant workflow, rather than loading every instruction up front
+
+The catalog can also point to a skill, such as [creating-instructions](../../instructions/creating-instructions/SKILL.md). Your `create-function.agent.md` is a plain workflow; the authoring skill adds shared reference files and a script that publishes IDE entry points.
 
 ### Step 5: Create Entry Point
 
-**This makes AI load main.agent.md automatically.**
+**The IDE entry point tells the agent to load the catalog.** Keep the workflow in shared Markdown, use the catalog to say when to use it, and let a thin IDE-specific wrapper handle how it loads. Switching IDEs changes the wrapper, not the workflow.
 
 #### For VSCode + GitHub Copilot:
 
@@ -230,25 +233,25 @@ This file serves as catalog of all project instructions.
 ```markdown
 - Important! Always follow the instructions in `./instructions/main.agent.md` file.
 - It contains links to other files with instructions.
-- You should reload it in **every prompt** to get the latest instructions - because of the dynamic nature of the project.
+- Load it once at the beginning of a session. Reload it only when context records a compaction and the instruction is no longer present in the active context.
 ```
-
-**That's it!** Now AI sees your instruction catalog on every prompt.
 
 #### For Cursor:
 
-**File:** `.cursor/rules/main.mdc`
+**File:** `.cursor/rules/core-instructions.mdc`
 ```markdown
 ---
-description: Main instruction orchestrator
+description: Main instruction orchestrator for the project
 globs:
 alwaysApply: true
 ---
 
 - Important! Always follow the instructions in `./instructions/main.agent.md` file.
 - It contains links to other files with instructions.
-- You should reload it in **every prompt** to get the latest instructions.
+- Load it once at the beginning of a session. Reload it only when context records a compaction and the instruction is no longer present in the active context.
 ```
+
+**For Claude Code:** Put the same Markdown instructions as in the Copilot example in `.claude/CLAUDE.md`. See the skill's [shared entry-point rules](../../instructions/creating-instructions/contract/main-rules.md) for the full template.
 
 ### Step 6: Test Auto-Discovery
 
@@ -272,18 +275,15 @@ Create function to validate phone numbers
 In a **brand-new project with no instruction infrastructure**, open a fresh agent session and type:
 
 ```
-Setup https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/creating-instructions.agent.md
+Set up the instruction system for my IDE using https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/creating-instructions/SKILL.md. Install the skill with its supporting files.
 ```
 
 **What happens:**
-1. AI fetches the `creating-instructions.agent.md` from GitHub
-2. Detects your IDE by checking for `.github/` or `.cursor/` folder
-3. Creates all required files automatically:
-   - Entry point (`.github/copilot-instructions.md` or `.cursor/rules/mcpyrex.mdc`)
-   - `instructions/main.agent.md` catalog
-   - `instructions/creating-instructions.agent.md` locally
-   - IDE settings (`.vscode/settings.json` for VSCode)
-4. Confirms installation is complete
+1. The agent reads `SKILL.md` and installs the skill under `instructions/creating-instructions/`, keeping its `contract/` and `scripts/write-entrypoints/` files alongside it.
+2. It detects Copilot, Cursor, or Claude Code from the project folders, or asks which IDE to set up.
+3. It creates `instructions/main.agent.md` and registers the skill using a relative link to `./creating-instructions/SKILL.md`.
+4. It publishes the selected IDE entry point using the shared rules: `.github/copilot-instructions.md`, `.cursor/rules/core-instructions.mdc`, or `.claude/CLAUDE.md`. It also configures `.vscode/settings.json` for Copilot.
+5. It verifies that the entry point references the catalog and that the catalog links to the installed skill.
 
 **When to use:**
 - ✅ Starting a new project from scratch
@@ -294,7 +294,7 @@ Setup https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/c
 
 ---
 
-## Part 4: SPR Principle and When to Split (4 minutes)
+## Part 4: SRP and When to Split (4 minutes)
 
 ### Single Responsibility Principle for Instructions
 
@@ -370,6 +370,8 @@ Setup https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/c
 
 **Why?** That session had failed attempts, iterations, refinements. You found what works. **Capture it!**
 
+Capture the trigger, the steps that worked, and the constraints you discovered. Leave out one-off decisions that won't apply next time.
+
 ### Step 7: Extract Instruction from Session
 
 **You just spent 20 minutes with AI:**
@@ -381,7 +383,7 @@ Setup https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/c
 
 **Prompt:**
 ```
-Following ./instructions/creating-instructions.agent.md,
+Following the skill at ./instructions/creating-instructions/SKILL.md,
 create instruction based on this chat session for JSON parsing with robust error handling
 ```
 
@@ -404,7 +406,7 @@ create instruction based on this chat session for JSON parsing with robust error
 
 **Prompt:**
 ```
-Following ./instructions/creating-instructions.agent.md,
+Following the skill at ./instructions/creating-instructions/SKILL.md,
 update ./instructions/create-api-client.agent.md with new knowledge from this session:
 - Add retry logic with exponential backoff
 - Include configurable timeouts
@@ -552,7 +554,7 @@ Stop. Create instruction. Never repeat manually again.
 
 **✅ Keep instructions focused:**
 ```
-One workflow per file (SPR principle)
+One workflow per file (SRP)
 ```
 
 **✅ Use action verbs in filenames:**
@@ -638,7 +640,7 @@ your-project/
 
 **Q: What if AI ignores my instruction?**
 **A:** 
-- Check entry point file exists (`.github/copilot-instructions.md` or `.cursor/rules/main.mdc`)
+- Check the entry point exists for your IDE (`.github/copilot-instructions.md`, `.cursor/rules/core-instructions.mdc`, or `.claude/CLAUDE.md`)
 - Try explicit reference: "Following ./instructions/X.agent.md, do Y"
 - Make instruction bullets more specific/concrete
 
@@ -651,8 +653,9 @@ your-project/
 **Q: What if my team uses different IDEs?**
 **A:** Instructions are IDE-agnostic! Only entry point differs:
 - VSCode users create `.github/copilot-instructions.md`
-- Cursor users create `.cursor/rules/main.mdc`
-- Both reference same `./instructions/main.agent.md`
+- Cursor users create `.cursor/rules/core-instructions.mdc`
+- Claude Code users create `.claude/CLAUDE.md`
+- All reference the same `./instructions/main.agent.md`
 
 ---
 
@@ -675,15 +678,19 @@ your-project/
   # OR Cursor:
   .cursor/
     rules/
-      main.mdc                       # Entry point
+      core-instructions.mdc          # Entry point
       shortcuts.mdc                  # Optional shortcuts
+
+  # OR Claude Code:
+  .claude/
+    CLAUDE.md                        # Entry point
 ```
 
 ---
 
 ## Further Reading
 
-**Full reference:** [creating-instructions.agent.md](../../instructions/creating-instructions.agent.md)
+**Full reference:** [creating-instructions skill](../../instructions/creating-instructions/SKILL.md)
 
 **Topics covered in detail:**
 - IDE-specific syntax and entry points

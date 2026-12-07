@@ -34,7 +34,7 @@ Each module is a single folder under [modules/](modules/) and contains, at minim
 
 ## 🤖 How the Automation Works
 
-All automation is driven by **tool-agnostic instruction files** in [instructions/](instructions/). The architecture is described in [creating-instructions.agent.md](instructions/creating-instructions.agent.md): IDE-specific entry points (Copilot / Claude / Cursor / others) all route into [main.agent.md](instructions/main.agent.md), which dispatches to the right instruction.
+All automation is driven by **tool-agnostic instruction files** in [instructions/](instructions/). The architecture is described in the [creating-instructions skill](instructions/creating-instructions/SKILL.md): IDE-specific entry points (Copilot / Claude / Cursor / others) all route into [main.agent.md](instructions/main.agent.md), which dispatches to the right instruction.
 
 Two instructions do most of the heavy lifting:
 

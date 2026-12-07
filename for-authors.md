@@ -25,7 +25,7 @@ When you ask the AI to conduct training or walk through a module, it uses the [`
 - **Optional:** If you want to save tokens during training, use [`instructions/training-mode-iterative-prompt.agent.md`](./instructions/training-mode-iterative-prompt.agent.md) which enables training in iterative prompt mode.
 
 ### 5. **Instruction Architecture**
-The [`instructions/creating-instructions.agent.md`](./instructions/creating-instructions.agent.md) file describes the architecture through which agents discover and access instructions across different IDEs:
+The [creating-instructions skill](./instructions/creating-instructions/SKILL.md) describes the architecture through which agents discover and access instructions across different IDEs:
 - **GitHub Copilot** → [`.github/copilot-instructions.md`](./.github/copilot-instructions.md)
 - **Claude Code** → [`CLAUDE.md`](./CLAUDE.md)
 - **Cursor** → [`.cursor/rules/core-instructions.mdc`](./.cursor/rules/core-instructions.mdc)
@@ -46,7 +46,7 @@ All paths lead to [`instructions/main.agent.md`](./instructions/main.agent.md), 
 - **To create a new module:** Ask the AI to "create a training module about [topic]" — it will follow the structure defined in `create-training-module.agent.md`.
 - **To update an existing module:** Use the iterative prompt approach documented in the `requests/` folder examples.
 - **To test a module:** Ask the AI to "start training" or "walk through module [number]" — it will use `training-mode.agent.md`.
-- **To create a new instruction:** Follow the guidelines in `creating-instructions.agent.md` for proper file placement and naming.
+- **To create a new instruction:** Follow the [creating-instructions skill](./instructions/creating-instructions/SKILL.md) for proper file placement and naming.
 
 ## Questions or Issues?
 

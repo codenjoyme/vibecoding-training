@@ -40,7 +40,8 @@ This file serves as a catalog of all project instructions. Each instruction cove
 ## Available Instructions
 
 - `training-mode.agent.md` - **[LOAD THIS FOR ANY TRAINING REQUEST]** Guide users through training modules step-by-step, track progress, ensure skill formation with laconic communication style.
-- `creating-instructions.agent.md` - Guidelines for creating, organizing, and maintaining instruction files across different IDE platforms (VSCode/Cursor).
+- [`./instructions/creating-instructions/SKILL.md`](./creating-instructions/SKILL.md) — Create, update, and organize tool-agnostic instructions and set up IDE entry points for Copilot, Cursor, or Claude Code.
+  + Keywords: create instruction, update instruction, capture workflow, bootstrap instructions, instruction catalog
 - `create-training-module.agent.md` - Instructions for creating new training modules with proper structure, numbering, and integration into the course plan.
 - `connect-course-to-github.agent.md` - Connect local course folder (downloaded as ZIP) to GitHub repository for automatic updates while preserving work folder.
 - `github-copilot-cli-installation.agent.md` - Step-by-step guide for installing and configuring GitHub Copilot CLI on Windows, including nvm-windows setup and troubleshooting common issues.

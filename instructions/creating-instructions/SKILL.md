@@ -1,3 +1,11 @@
+---
+name: creating-instructions
+description: Authoring rules for tool-agnostic SDLC instruction files. Defines the markdown-only `instructions/` layout, the `main.agent.md` catalog pattern, IDE-wrapper separation (Copilot/Cursor/Claude), SRP file decomposition, and YAML frontmatter conventions used across the Dark Factory ecosystem.
+version: 1.0.0
+dependencies:
+  references:
+    - brick
+---
 ## Motivation and Use Cases
 
 - IDE-agnostic architecture allows teams to use different IDE/Plugins while sharing same instruction base.
@@ -10,7 +18,7 @@
 - `main.agent.md` serves as catalog of all instructions with brief descriptions - when asked about (what to do), follow this instruction (with file path).
   + Each entry has optional sub-fields after `+`: **Keywords** (trigger words), **Target** (file glob pattern), **Exceptions** (edge cases).
   + When adding new instruction to catalog, fill in at least Keywords to help model match user requests to instructions.
-- Platform-specific entry points (`.github/copilot-instructions.md` for Copilot, `.cursor/rules/*.mdc` for Cursor, `.claude/CLAUDE.md` for Claude Code) reference `main.agent.md` to load with every prompt.
+- Platform-specific entry points (`.github/copilot-instructions.md` for Copilot, `.cursor/rules/*.mdc` for Cursor, `.claude/CLAUDE.md` for Claude Code) reference `main.agent.md`. Follow the session loading rules in [main-rules.md](contract/main-rules.md).
 - Optionally, `AGENTS.md` in project root with same content as entry point — universal fallback recognized by Claude, Copilot, Cursor agents.
   + Important when `.github/`, `.cursor/`, or `.claude/` are not committed — without them other non-IDE agents have no entry point to discover `instructions/` folder.
   + Decision is up to the team.
@@ -54,28 +62,26 @@
   + `.cursor/` folder present → Cursor
   + `.claude/` folder present → Claude Code (CLI / IDE with Claude Code extension)
   + None present → ask user which IDE they use, then create the appropriate folder structure
+- Install the `creating-instructions/` skill under `instructions/`, keeping `SKILL.md`, `contract/`, and the `scripts/write-entrypoints/` publisher together at their original relative paths.
 - For **VSCode + GitHub Copilot**, create the following:
   + `.github/copilot-instructions.md` — with the standard entry-point content (see VSCode section below)
   + `.github/prompts/` — folder for prompt files
   + `.vscode/settings.json` — with required settings (see VSCode section below)
   + `instructions/main.agent.md` — catalog file listing all available instructions
-  + `instructions/creating-instructions.agent.md` — this file itself (copy from source)
 - For **Cursor**, create the following:
-  + `.cursor/rules/mcpyrex.mdc` — main rules file with entry-point content (see Cursor section below)
+  + `.cursor/rules/core-instructions.mdc` — main rules file with entry-point content (see Cursor section below)
   + `.cursor/rules/` — folder for per-instruction rule files
   + `instructions/main.agent.md` — catalog file
-  + `instructions/creating-instructions.agent.md` — this file itself
 - For **Claude Code**, create the following:
   + `.claude/CLAUDE.md` — project memory file with entry-point content (see Claude Code section below)
   + `.claude/commands/` — folder for custom slash-command files (equivalent to prompt files)
   + `.claude/rules/` — folder for modular path-scoped rule files
   + `instructions/main.agent.md` — catalog file
-  + `instructions/creating-instructions.agent.md` — this file itself
 - After creating all files, verify:
   + Entry-point file correctly references `./instructions/main.agent.md`
-  + `main.agent.md` exists and lists at least `creating-instructions.agent.md`
-  + IDE settings/rules are configured to load instructions on every prompt
-- Confirm to user: "Instruction infrastructure installed. You can now add more instructions following `creating-instructions.agent.md`."
+  + `main.agent.md` exists and lists at least `creating-instructions/SKILL.md`
+  + The IDE loads its entry point and the entry point uses the session loading rules from [main-rules.md](contract/main-rules.md)
+- Confirm to user: "Instruction infrastructure installed. You can now add more instructions following `creating-instructions/SKILL.md`."
 
 ## General Concepts
 
@@ -90,9 +96,17 @@
 
 ## Instructions 
 
+- **MANDATORY:** Before creating or materially changing a tool, executable script, skill, or Brick, read and apply [`./contract/unix-philosophy.md`](./contract/unix-philosophy.md); this checkpoint cannot be skipped.
+  + Search for reusable logic before writing a new executable; when a candidate exists, ask the operator whether to create an explicit relationship between the affected skills or Bricks.
+  + Keep new executables focused and reusable, expose the minimum necessary configuration, and avoid hard-coding caller-supplied values.
+  + Create a nested skill only on the operator's explicit request; otherwise keep a supporting executable in the owning skill or Brick's `scripts/` directory.
+
+- **CRITICAL**: Always read instruction files **completely from first to last line** before modifying them — never partial reads, never assume content from filenames alone. A single full read per file is required. Partial reads lead to duplicating existing content or missing important context.
+- **No hard-wrapped prose. This applies to files you create from scratch, not only to files you edit.** Keep each prose paragraph, each list item and each blockquote on **one physical line**, however long; separate paragraphs with blank lines. Never break a line in the middle of a sentence to hit some column width — markdown renders it identically, but the diff of a one-word edit becomes a reflow of the whole paragraph, and the next author cannot tell an intentional line break from a cosmetic one. Code blocks, tables and YAML are exempt: there the line breaks mean something.
+  - This rule breaks most often in **brand-new files**, where there is no surrounding text to imitate and the habit of wrapping at ~80 columns takes over. Check before committing: `grep -nE '^[^|#>` + "`" + `-].{0,78}$' <file>` — short standalone prose lines are the symptom.
 - If you are asked to create another one - please add it in this folder `./instructions/` as new file.
 - All instructions are placed in `./instructions/` folder with `[name].agent.md` extension.
-- Here `[name]` should consist of several words separated by a `-` symbol, the first of which is a verb, the essence of the operation being performed. 
+- Here `[name]` should consist of several words separated by a `-` symbol, the first of which is a verb, the essence of the operation being performed.
 - Use bullet points format, avoid headers and sections - keep it simple and actionable.
 - Write short, concise statements - minimize words, maximize usefulness.
 - Each point should be specific and actionable, not explanatory.
@@ -138,7 +152,6 @@ Each entry below is an instruction file with a one-line description. Optional su
 
 - Use a **skill** instead of a plain instruction when the workflow includes executable code, reference docs, or reusable assets — not just prose steps.
 - Skills follow the [agentskills.io](https://agentskills.io/what-are-skills) format: a self-contained folder with a required `SKILL.md` and optional sub-folders.
-- When creating skills, I want you to generate scripts that retrieve data from the file system and write it to other files during execution. This is because I want to preserve tokens and minimize hallucinations, so as a model, you should focus less on monitoring the data and rely more on the deterministic script developed within the skill.
 - Create skill under `./instructions/[name]/` where `[name]` follows the same verb-first, hyphen-separated naming as instructions (e.g. `run-migration`, `generate-report`).
 - Required structure:
   ```
@@ -168,22 +181,26 @@ Each entry below is an instruction file with a one-line description. Optional su
 - For IDE wrappers (VSCode prompts, Cursor rules, Claude commands) reference `./instructions/[name]/SKILL.md` instead of `[name].agent.md`.
 - When a skill grows complex enough to need its own sub-catalog, add `instructions/[name]/main.agent.md` and link it from the root catalog.
 
+## Main rules 
+
+Replace `{{MAIN-RULES}}` in the examples below with the contents of [main-rules.md](contract/main-rules.md).
+
+- Automate publication with [write-entrypoints](scripts/write-entrypoints/SKILL.md). Run the commands below from the directory containing `creating-instructions/` (`instructions/` in this repository), setting `--workspace` to the target project. Selected files are replaced, not merged.
+
 ## VSCode + GitHub Copilot
 
+- Publish automatically: `python .\creating-instructions\scripts\write-entrypoints\scripts\tool.py --content-file .\creating-instructions\contract\main-rules.md --workspace "<project>" --destinations copilot`.
 - You can identify this case by `.github` folder inside your workspace.
-- Add new file to the `./.github/prompts/` with name `to-[name].prompt.md` and the line we added to `main.agent.md` as reference to instruction file using platform-specific syntax as in example bellow: 
+- Add new file to the `./.github/prompts/` with name `to-[name].prompt.md` and the line we added to `main.agent.md` as reference to instruction file using platform-specific syntax as in example bellow:
 ```markdown
 ---
-agent: agent
+mode: agent
 ---
 - When you are asked to _______________, please follow the instructions `./instructions/__________.agent.md`.
 ```
 - The file `.github/copilot-instructions.md` should contain the following:
 ```markdown
-- Important! Always follow the instructions in `./instructions/main.agent.md` file.
-- Always load the file completely, not partially.
-- It contains links to other files with instructions.
-- You should reload it in **every prompt** to get the latest instructions - because of the dynamic nature of the project. 
+{{MAIN-RULES}} 
 ```
 - The settings file `.vscode/settings.json` should contain:
   + Enable instruction and MCP files usage:
@@ -200,8 +217,7 @@ agent: agent
 
 ## Cursor
 
-- You can identify this case by `.cursor` folder inside your workspace.
-
+- Publish to `.cursor/rules/core-instructions.mdc` automatically: `python .\creating-instructions\scripts\write-entrypoints\scripts\tool.py --content-file .\creating-instructions\contract\main-rules.md --workspace "<project>" --destinations cursor`.
 - You can identify this case by `.cursor` folder inside your workspace.
 - Add new file to the `./.cursor/rules/` with name `to-[name].mdc` and reference to instruction file using Cursor-specific syntax:
 ```markdown
@@ -213,7 +229,7 @@ alwaysApply: true
 
 Follow the instructions in `./instructions/to-[name].agent.md` when you are asked to _______________.
 ```
-- The main rules file `.cursor/rules/mcpyrex.mdc` should contain the following:
+- The main rules file `.cursor/rules/core-instructions.mdc` should contain the following:
 ```markdown
 ---
 description: Main instruction orchestrator for the project
@@ -221,14 +237,12 @@ globs:
 alwaysApply: true
 ---
 
-- Important! Always follow the instructions in `./instructions/main.agent.md` file.
-- Always load the file completely, not partially.
-- It contains links to other files with instructions.
-- You should reload it in **every prompt** to get the latest instructions - because of the dynamic nature of the project.
+{{MAIN-RULES}}
 ```
 
 ## Claude Code
 
+- Publish the Claude entry point automatically: `python .\creating-instructions\scripts\write-entrypoints\scripts\tool.py --content-file .\creating-instructions\contract\main-rules.md --workspace "<project>" --destinations claude`. Add `claude-root` or `agent` only if you also want to replace `CLAUDE.md` or `AGENT.md` at the project root.
 - You can identify this case by `.claude` folder inside your workspace.
 - Add new file to `./.claude/commands/` with name `to-[name].md` and reference to instruction file:
 ```markdown
@@ -239,8 +253,5 @@ $ARGUMENTS
 - `$ARGUMENTS` is a special placeholder — gets replaced with user input after the slash command. User invokes via `/project:to-[name]`.
 - The project memory file `.claude/CLAUDE.md` should contain the following:
 ```markdown
-- Important! Always follow the instructions in `./instructions/main.agent.md` file.
-- Always load the file completely, not partially.
-- It contains links to other files with instructions.
-- You should reload it in **every prompt** to get the latest instructions - because of the dynamic nature of the project.
+{{MAIN-RULES}}
 ```
