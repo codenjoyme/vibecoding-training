@@ -100,7 +100,7 @@ Append `go` when you're done writing an update and want me to act on it.
 I'll ask you questions via the UI to keep the loop alive — just press `go` when ready.
 ```
 
-**⚠️ CRITICAL: Immediately after sending this message and writing `### RESULT` in the prompt file, re-arm the loop using `vscode_askQuestions` (see [`runtime-ide.md`](./iterative-prompt/runtime-ide.md) for the primary mechanism).** Do NOT stop and wait for a chat message. The user communicates via the training prompt file — the `vscode_askQuestions` tool keeps your turn alive between UPDs.
+**⚠️ CRITICAL: Immediately after sending this message and writing `### RESULT` in the prompt file, re-arm this training-specific loop using `vscode_askQuestions`.** Do NOT stop and wait for a chat message. This is a training-mode rule, not the [standard IDE dispatch](./iterative-prompt/contract/runtime-ide.md).
 
 ---
 
@@ -166,7 +166,7 @@ These rules apply when conducting training inside a `main.prompt.md` file:
 
 3. **Wait for `go` before acting** — If an `## UPD[N]` block exists but does not end with `go`, the user is still typing. Sleep and check again.
 
-4. **Loop re-arming** — After writing `### RESULT` for the last UPD, re-arm using `vscode_askQuestions` as described in [`runtime-ide.md`](./iterative-prompt/runtime-ide.md):
+4. **Training loop re-arming** — After writing `### RESULT` for the last UPD, re-arm using `vscode_askQuestions`:
    - Ask the user: `"UPD[N] done. Continue?"` with options `["go", "stop"]`
    - When `go` → read the prompt file for new UPD blocks ending with `go`
    - If found → process, write `### RESULT`, commit, ask again

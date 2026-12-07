@@ -1,0 +1,15 @@
+# Source paths start at the franchise root.
+# Destination paths start at the target workspace root.
+# Modes: overwrite (default), keep-local, merge (ask the agent).
+# Actions: copy (default), concat (join text fragments).
+files:
+  - source: iterative-prompt/agent/iterative-prompt.agent.md
+    destination: .github/agents/iterative-prompt.agent.md
+    description: Register the generated iterative-prompt identity.
+  - source: iterative-prompt/prompts/iterative-prompt.prompt.md
+    destination: .github/prompts/iterative-prompt.prompt.md
+    description: Register the generated iterative-prompt slash prompt.
+  - source: iterative-prompt/install/seed/*
+    destination: .dark-factory/config/iterative-prompt/
+    mode: keep-local
+    description: Create missing optional beep settings; never play a sound on install.

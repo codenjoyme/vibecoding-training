@@ -1,0 +1,17 @@
+## One UPD, one or more RESULT commits
+
+Complete all selected-UPD subtasks without asking permission between sections. Do not process another queued UPD in the IDE invocation. Each logical section produces one RESULT and one atomic commit; describe partial, final, or blocked outcomes in the RESULT body, not as heading status markers. A blocked result records concrete questions and stops execution. Tag IDs can cross-link operator paragraphs and results; they do not change grammar.
+
+The final RESULT for a UPD is the durable whole-UPD report, not just the last section note: consolidate every section completed across that UPD, including earlier RESULTs/re-entries, key artifacts and links, verification commands/counts and outcomes, and any remaining limits or blockers. Earlier RESULTs may be section-focused; the final chat receipt remains operational metadata and must not substitute for this report.
+
+For each ordinary RESULT use [begin and finish](dispatch.md#normal-dispatch-begin-and-finish). After the commit outcome (or confirmation that autocommit is off), play a named melody only if explicitly requested, using [beep](../scripts/beep/SKILL.md) as a non-mutating notification. If more sections remain, begin the next section lifecycle; otherwise emit the compact receipt and stop in IDE, or return to the CLI watcher. Do not synthesize a continuation UPD.
+
+### Legacy completion (exception only)
+
+Reuse the existing start and request hashes; do not start again. After work, verification and an amendment check, insert the RESULT with the [writer](../scripts/write/SKILL.md) and verify its canonical heading through [index](../scripts/index/SKILL.md). If a legacy default state annotation appears, remove it through the writer's literal `replace` operation. Call [guarded status finish](../scripts/status/SKILL.md#guarded-finish) with the processed request hash and exact target as the last pre-commit operation. If autocommit is on, stage only the UPD-related paths or hunks and commit them with the RESULT, tracking and journal. If autocommit is off, do not stage or commit. Recover from the recorded phase if RESULT or finish already persisted; do not append another copy.
+
+### Commit naming and repositories
+
+Prefix each commit message with `[<helm-name>_<update-id>]`; when one UPD has multiple RESULT commits, add a 1-based result index: `[<helm-name>_<update-id>_<result-subindex>]`. Use the `helm-name` and `upd-id` reported by `status --finish`; number multiple RESULT commits in their source order, starting at 1. After the closing bracket, write a clear, informative message beginning with a capital letter; do not add a conventional-commit type/scope such as `feat(mcp)`. The message may use more than one sentence. For example, a single-result commit is `[iterative-prompt_main_UPD71] Standardize commit message prefixes`, while the first of two RESULT commits is `[iterative-prompt_main_UPD71_1] Update the commit naming rule`.
+
+Commit each touched repository separately, inner/submodule first, parent afterward. Each repo includes all its related files, not only a gitlink pointer. Parent message references the real inner commit. Stage explicit paths, never git add -A; inspect status and diffs before RESULT/finish, not afterward. Never fabricate or predict commit SHAs. A logical RESULT can require one linked commit per touched repo; Git cannot make a cross-repository atomic commit.

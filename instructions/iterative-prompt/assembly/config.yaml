@@ -1,0 +1,41 @@
+profiles:
+  main: {}
+  ide:
+    format: json
+    artifacts:
+      - &dispatch {id: dispatch, source: ../contract/dispatch.md}
+      - {id: runtime-ide, source: ../contract/runtime-ide.md}
+      - &receipt {id: receipt, source: ../contract/receipt.md}
+  cli:
+    format: json
+    artifacts:
+      - *dispatch
+      - {id: runtime-cli, source: ../contract/runtime-cli.md}
+      - *receipt
+  agent:
+    artifacts:
+      - {id: metadata, source: ../contract/agent-metadata.md}
+      - {id: identity, source: ../contract/ide-identity.md}
+  skill:
+    artifacts:
+      - {id: metadata, source: ../contract/skill-metadata.md}
+      - {id: overview, source: ../contract/skill-overview.md}
+      - *dispatch
+      - {id: cli-subscription, source: ../contract/cli-subscription.md}
+      - {id: log-format, source: ../contract/log-format.md}
+      - {id: ingress, source: ../contract/ingress.md}
+      - {id: amendments, source: ../contract/amendments.md}
+      - {id: completion, source: ../contract/completion.md}
+      - {id: settings, source: ../contract/settings.md}
+      - *receipt
+      - {id: maintenance, source: ../contract/maintenance.md}
+  agent-thin:
+    format: raw
+    artifacts:
+      - {id: metadata, source: ../contract/agent-metadata.md}
+      - {id: thin-agent, source: ../contract/thin-agent.md}
+  skill-thin:
+    format: raw
+    artifacts:
+      - {id: metadata, source: ../contract/skill-metadata.md}
+      - {id: thin-skill, source: ../contract/thin-skill.md}

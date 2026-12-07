@@ -8,7 +8,7 @@ See [module overview](about.md) for full prerequisites list.
 
 ## What We'll Build
 
-You'll create a small research workspace with sample materials and a `development log` named `main.prompt.md`. You'll then run it from **two different runtimes** — first from the IDE (VS Code Copilot Chat), then from the **Copilot CLI** in a plain terminal — and see how the same `development log` drives both. Finally, you'll extend it with `## UPD` blocks to evolve the investigation without losing context.
+You'll create a small research workspace with sample materials and a `development log` named `main.prompt.md`. You'll dispatch requests from the IDE, extend the log with new `## UPD` blocks, and see how the CLI watcher finds a ready update in the same file. You can optionally dispatch that update from Copilot CLI.
 
 | Component | Purpose |
 |---|---|
@@ -16,9 +16,9 @@ You'll create a small research workspace with sample materials and a `developmen
 | `main.prompt.md` | The `development log` — describes the materials and what you want done |
 | `<follow>` block | Links to the iterative prompt skill so the agent knows the UPD workflow |
 | `## UPD[N]` blocks | Incremental updates that grow the `development log` over time |
-| **IDE runtime** | VS Code Copilot Chat with `vscode_askQuestions` as the primary re-arm mechanism; async watcher as fallback |
-| **CLI runtime** | `copilot` CLI process with `--autopilot` driven by the same watcher |
-| **Lifecycle tracking** | `status.py` start/finish records, tracking annotations, and line coordinates |
+| **IDE runtime** | Dispatch one UPD explicitly through the Iterative Prompt agent |
+| **CLI runtime** | Optional watcher that tells a caller which UPD is ready |
+| **Lifecycle tracking** | `lifecycle begin` and `finish`, with optional journal records and tracking annotations |
 | **Runtime settings** | `.env.example` switches for autocommit, trace output, and status-log location |
 
 ---
@@ -59,7 +59,7 @@ Create a small folder that simulates a real research scenario: a mix of material
 
    > This follows the course convention: all module exercises go into `work/[module-number]-task/`. The `work/` folder is gitignored, so it's safe to experiment here.
 
-2. Open the folder in your IDE (File → Open Folder).
+2. Open the course repository in your IDE. Keep it as the workspace root so Copilot can discover the repository's agent and skill. Open `work/058-task/` in the file tree.
 
 3. Add some raw materials to the folder. For this exercise, create or copy in at least two of the following kinds of files:
    - A short `.md` file with notes or ideas
@@ -68,7 +68,7 @@ Create a small folder that simulates a real research scenario: a mix of material
 
    > These are your raw inputs. In a real scenario you might clone a repo here, copy chat excerpts, paste transcript text, or download documents.
 
-4. Open the folder in the IDE file tree and confirm you see your materials listed.
+4. Confirm you see your materials under `work/058-task/` in the IDE file tree.
 
 ### What just happened
 
@@ -118,15 +118,13 @@ and what's still unresolved. Also flag anything that looks like a risk."]
 1. Read all files in this folder and understand their content.
 2. [Your second action, e.g. "Extract all open questions and decisions"]
 3. Save the result as `output.md` in the same folder as this prompt.
-
-go
 ```
 
 3. Save the file.
 
 ### What just happened
 
-The `development log` is now part of the research workspace. It captures your intent in your own words, links to the materials via folder co-location, and uses the `<follow>` block to tell the agent about the iterative prompt workflow. The `go` keyword at the end signals the agent to start processing.
+The `development log` captures your intent in your own words and sits beside the materials. The `<follow>` block identifies the skill; in the IDE, you dispatch the UPD explicitly, without `go`.
 
 ---
 
@@ -134,21 +132,14 @@ The `development log` is now part of the research workspace. It captures your in
 
 ### What we'll do
 
-Open the prompt file and run it directly in the IDE — this is the **IDE runtime** of the iterative prompt pattern. In VS Code with GitHub Copilot, you can run `.prompt.md` files without copying the content into the chat. The primary loop re-arms with `vscode_askQuestions` between UPDs; the Python watcher remains a fallback for IDE versions that support terminal notifications. See [`runtime-ide.md`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/runtime-ide.md) for the full mechanics.
+Use the **IDE runtime** to process one UPD without copying the whole file into chat. See the [IDE runtime contract](../../instructions/iterative-prompt/contract/runtime-ide.md) for details.
 
 ### Steps
 
-1. Open `main.prompt.md` in the editor.
-
-2. In VS Code: look for the **Run Prompt** option:
-   - Open the Command Palette and search for "Run Prompt in New Chat"
-   - Or use the play button that appears at the top of the editor when a `.prompt.md` file is open
-
-   In Cursor: open the file, select all content, and use it as a chat input with the folder as context.
-
-3. Make sure the AI assistant is in **Agent Mode** and has access to the workspace folder.
-
-4. Trigger the prompt and watch the AI work through the action items. After the UPD is complete, the agent re-arms through `vscode_askQuestions`; use the watcher fallback only when the IDE runtime documentation says your extension supports it.
+1. Open `work/058-task/main.prompt.md` and select the `## UPD1` heading.
+2. In VS Code Copilot Chat, select the `iterative-prompt` agent. The course checkout already includes it. In other IDEs, attach the file and explicitly direct the agent to the local skill and selected UPD.
+3. Tell the agent which log to use and that this exercise is review-only: `Run UPD1 in work/058-task/main.prompt.md. Disable autocommit for this exercise; do not stage or commit.`
+4. Watch the agent work. It stops after the selected UPD and reports a receipt. There is no IDE watcher, popup, or automatic next-UPD dispatch.
 
 5. After it finishes, check that `output.md` (or whatever you named the result file) was created in the same folder.
 
@@ -156,7 +147,7 @@ Open the prompt file and run it directly in the IDE — this is the **IDE runtim
 
 ### What just happened
 
-The AI read everything in the folder, understood the context, and completed your action items. The `development log` remains in place with a `### RESULT` documenting what was produced. The chat will end, but the log and its results stay. For an accepted UPD, `status.py --start` is the first lifecycle operation before the agent studies the request.
+`lifecycle begin` returns the selected request, its hash, and any prior results for that UPD. The agent does the work; `lifecycle finish` records the RESULT and, when tracing is enabled, closes the journal record. Autocommit is off for this exercise, so the output and log stay in the working tree.
 
 ---
 
@@ -166,7 +157,7 @@ The AI read everything in the folder, understood the context, and completed your
 
 Chat sessions can be closed, lost, or buried. But the `development log` (`main.prompt.md`):
 - Stays in the folder alongside the outputs
-- Gets committed to version control with the rest of the project
+- Can be committed with the related work in a tracked project (this exercise stays under ignored `work/`)
 - Shows anyone who opens the folder later where the analysis started
 - Can be re-run at any time to reproduce the initial exploration
 - Contains both the request (`## UPD`) and the result (`### RESULT`) — a complete record
@@ -189,9 +180,9 @@ A kickoff prompt is rarely final. As your investigation evolves, you think of ne
 
 ### How it works
 
-Each `## UPD[N]` block is a self-contained update. The AI reads the original prompt **plus** all previous UPDs and RESULTs in one file — full context, no re-explanation needed. For every accepted UPD, the current lifecycle is `status.py --start` before studying the request, implementation and tests, `### RESULT`, `status.py --finish`, and one atomic commit containing the work and the log.
+Each `## UPD[N]` block is a self-contained update. The log preserves earlier requests, but the agent processes the selected UPD and reads older entries only when it needs them. The lifecycle is `begin` → work and verification → `finish`. With autocommit enabled and the Git scope clean, `finish` commits the RESULT and its related work together.
 
-The `go` keyword at the end of a UPD block signals the agent to start working. Without `go`, the agent assumes you're still writing and waits.
+In the IDE, send the UPD number to dispatch it. A final standalone `go` is for optional CLI watching, not for IDE dispatch.
 
 ### Steps
 
@@ -204,54 +195,40 @@ The `go` keyword at the end of a UPD block signals the agent to start working. W
 
 Also extract any action items assigned to specific people.
 Add them to output.md under a separate heading `## Action Items`.
-
-go
 ```
 
 3. Save the file.
 
-4. Run the prompt again (or if the agent is still in its polling loop, it will pick up the change automatically).
+4. Select `## UPD2` and send `UPD2` to the same agent. If you started a new chat, specify the log path and review-only mode again.
 
-5. Observe that the AI reads both the original goal, the first RESULT, and your new update — producing an incremental improvement without re-doing the original work.
+5. Confirm that the agent added the action items to `output.md` and recorded a new RESULT without rewriting UPD1.
 
 ### What just happened
 
 The `development log` is now a living document. It holds your original intent, the AI's results, and your refinements — all in version control, all in one place. Future readers (including your future self) can reconstruct the full story of the investigation by reading one file.
 
-### Installing the Iterative Prompt skill
+### Using the bundled Iterative Prompt skill
 
-The UPD/RESULT pattern is formalized as **Iterative Prompt** — a reusable skill you can install in any workspace:
+The course ships the skill under `instructions/iterative-prompt/`; it does not require a `.dark-factory` installation. Cold startup and entrypoint generation require Python 3.10+ and PyYAML (`python -m pip install "PyYAML>=6,<7"` if it is missing).
 
-```
-Setup https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/SKILL.md
-```
-
-In a standalone course workspace, copy [`instructions/iterative-prompt/.env.example`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/.env.example) to `.env` if you want the documented `.telemetry/iterative_prompt` status-log location. Keep `.env` local — it is ignored by Git — and commit only the safe example file.
+See the [settings contract](../../instructions/iterative-prompt/contract/settings.md) and the [local settings example](../../instructions/iterative-prompt/.env.example). The example enables autocommit; for review-only work, set `ITERATIVE_PROMPT_AUTOCOMMIT=false` in the process running lifecycle, or in the skill's local `.env` if there is no process override. Do not overwrite an existing `.env` or commit it.
 
 The skill keeps the pattern and runtime mechanics separate, with a few operational files:
 
 | File | What it covers |
 |------|----------------|
-| [`SKILL.md`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/SKILL.md) | The runtime-agnostic pattern: file format, `<follow>` header, UPD/RESULT cycle, `go` keyword, status lifecycle, and atomic commits |
-| [`runtime-ide.md`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/runtime-ide.md) | IDE runtime mechanics: `vscode_askQuestions` primary re-arm, async watcher fallback, visible receipts, and anti-drift rules |
-| [`runtime-cli.md`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/runtime-cli.md) | CLI runtime mechanics: blocking watcher inside one long turn, `--autopilot --max-autopilot-continues N` |
-| [`scripts/status.py`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/scripts/status.py) | Records start/finish snapshots, computes stable hashes, and annotates the matching UPD header when tracing is enabled |
-| [`agent/iterative-prompt.agent.md`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/agent/iterative-prompt.agent.md) | Source Copilot agent identity that keeps the runtime rules loaded |
-| [`.env.example`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/.env.example) | Safe defaults for autocommit, trace output, and the status-log directory |
-
-Once installed, any `main.prompt.md` with the `<follow>iterative-prompt/SKILL.md</follow>` header will use the full workflow: `go` keyword triggering, `### RESULT` changelogs, status start/finish records, atomic commits per UPD, and a runtime-specific re-arm loop that saves premium requests.
+| [Skill entrypoint](../../instructions/iterative-prompt/SKILL.md) | How to enter the workflow or load its full authoring context |
+| [IDE runtime](../../instructions/iterative-prompt/contract/runtime-ide.md) | One explicit dispatch per turn; receipts and conversation pauses |
+| [CLI runtime](../../instructions/iterative-prompt/contract/runtime-cli.md) | One-shot readiness and the caller's responsibilities |
+| [Lifecycle](../../instructions/iterative-prompt/scripts/lifecycle/SKILL.md) | `begin`, guarded `finish`, and optional tracking and commits |
 
 ### Creating the Copilot agent (no context drift)
 
-For **GitHub Copilot in VS Code**, install the supplied source agent so it never drifts out of the iterative-prompt loop. The mapping in [`install/list.txt`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/install/list.txt) copies [`agent/iterative-prompt.agent.md`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/agent/iterative-prompt.agent.md) to `.github/agents/iterative-prompt.agent.md`. If your installer does not process that manifest, copy the source file to the destination manually; preserve its YAML frontmatter and operating rules.
-
-The skill also supplies a VS Code prompt shortcut: [`prompts/iterative-prompt.prompt.md`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/prompts/iterative-prompt.prompt.md) maps to `.github/prompts/iterative-prompt.prompt.md` through the same manifest.
-
-After the file exists, reload the Copilot Chat window. The agent appears in the **agent picker** dropdown — select `iterative-prompt` to activate it:
+VS Code discovers the course's [workspace agent](../../.github/agents/iterative-prompt.agent.md). In a separate workspace, bring over the skill directory and copy the [source agent](../../instructions/iterative-prompt/agent/iterative-prompt.agent.md) to `.github/agents/iterative-prompt.agent.md`, preserving its YAML front matter. Reload VS Code and select `iterative-prompt` from the **agent picker**:
 
 ![Iterative Prompt agent in the VS Code agent picker](tools/img/01-iterative-prompt-agent-picker.png)
 
-With the agent active, every chat turn stays inside the UPD/RESULT cycle automatically — no need to re-state the rules. The source agent includes the lifecycle, atomic-commit, and compaction safeguards; the full behavior remains in `SKILL.md` and `runtime-ide.md` rather than being duplicated here.
+Once a log is selected, the agent keeps using it across turns. To discuss something without recording it, explicitly pause the file-backed workflow.
 
 ---
 
@@ -266,61 +243,43 @@ The same `development log` you just used in the IDE can be driven from a plain t
 - You want a transparent, scriptable workflow you can wrap in CI/CD or shell automation
 - You want to see exactly what the agent is doing live in the terminal stream
 
-The key trick that makes CLI runtime work is `--autopilot --max-autopilot-continues N`: without it, the `copilot` CLI process exits after the first `git commit` and never picks up the next `## UPD`. With it, the model self-continues past the natural turn-end points and keeps the watcher loop alive.
+The skill now supplies a one-shot watcher, not a Copilot launcher. A CLI consumer owns its agent session, authentication, and whether to wait for another request.
 
 ### What we'll do
 
-Install the Copilot CLI, then launch the same `development log` from a terminal using the wrapper script that ships with the iterative prompt skill.
+Use the watcher to locate the next ready update, then dispatch that exact occurrence to a CLI agent.
 
 ### Steps
 
-1. **Install the Copilot CLI** (one-time):
+1. Set up and sign in to [GitHub Copilot CLI](../../instructions/github-copilot-cli-installation.agent.md) if you want to complete the agent portion. The Python watcher itself needs no Copilot account.
+2. From the course root, run the watcher. Do not have two agents writing to the same log.
 
-   ```
-   npm install -g @anthropic-ai/copilot
-   ```
-
-   Verify with `copilot --version`. If `copilot: command not found`, ensure your `npm` global bin folder is on `PATH`.
-
-2. **Authenticate.** Set a GitHub fine-grained PAT with `Copilot Requests` permission as `GH_TOKEN` in your environment. Without it, you'll see a `402 quota` error on first run.
-
-3. **Open a terminal** at the workspace root (where `instructions/iterative-prompt/` lives). Make sure no IDE Copilot Chat agent is already running on the same `development log` — the two runtimes are mutually exclusive on a single file.
-
-4. **Launch the CLI runner**, pointing it at the same `main.prompt.md` you wrote in Part 3:
-
-   ```
-   python ./instructions/iterative-prompt/scripts/run_cli.py work/058-task/main.prompt.md
+   ```text
+   python ./instructions/iterative-prompt/scripts/watch/scripts/tool.py --max-runtime 120 work/058-task/main.prompt.md
    ```
 
-   The script:
-   + Resolves the helm-log path (positional argument here, but you can also use `--helm-log`, the `ITERATIVE_PROMPT_HELM_LOG` env var, or rely on the default `instructions/iterative-prompt/cli.prompt.md`)
-   + Auto-creates the file from a starter template if it doesn't exist
-   + Builds the right `copilot` command: `-p @cli-agent.md --add-dir <ws> --allow-all --no-ask-user -s --autopilot --max-autopilot-continues 50 --model claude-opus-4.6`
-   + Streams the CLI's stdout/stderr live to your terminal and writes `session.log` beside the helm-log unless logging is disabled
+3. While it waits, append this update in the editor and save:
 
-5. **Watch what happens.** The CLI process reads [`cli-agent.md`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/cli-agent.md) (an executable agent-identity file with an imperative `EXECUTE NOW` header), reads the protocol files, then enters a blocking watcher loop on your `development log`.
+   ```markdown
+   ## UPD3
 
-6. **Add a new `## UPD3` block** to `main.prompt.md` ending with `go`. Watch the terminal: the watcher should detect the change, the CLI agent should run the status start/finish lifecycle, process the UPD, append `### RESULT`, commit, and loop back to wait for the next `## UPD`.
+   Add a short Risks section to output.md. Distinguish reported risks from your own inferences.
 
-7. **Stop the CLI runtime** with `Ctrl+C` in the terminal when done.
+   go
+   ```
 
-### Useful tweaks
-
-- **Different model:** `python ./instructions/iterative-prompt/scripts/run_cli.py path/to/log.prompt.md --model claude-sonnet-4.6` (or set `COPILOT_MODEL` env var)
-- **More continues:** `--continues 999` (or env `COPILOT_AUTOPILOT_CONTINUES`) for very long sessions
-- **Print the command without running:** `--print-cmd` for smoke-testing
-- **Skip auto-create:** `--no-auto-create` if you don't want a stub created when the file is missing
-- **Disable the session log:** `--no-log`, or choose another location with `--log <path>`
+4. The watcher prints the ready `upd` number and `upd_line`, then exits. It does not run the request or write to the log.
+5. Start Copilot CLI from the course root with `copilot`. Give it the [CLI runtime contract](../../instructions/iterative-prompt/contract/runtime-cli.md), the log path, and the exact occurrence returned by the watcher. Ask it to run `lifecycle begin --init --cli`, do and verify the work, then run `lifecycle finish` with autocommit disabled. Check `output.md` and the resulting `### RESULT`.
 
 ### New operational features in the current skill
 
-Every accepted UPD follows one observable sequence: `status.py --start` records the starting hash and line coordinate; implementation, tests, and the final review happen next; `### RESULT` is written to the `development log`; `status.py --finish` adds the finish record and `(tracked: start : finish)` annotation; then the work and log are committed together. Set `ITERATIVE_PROMPT_AUTOCOMMIT=false` in a local `.env` when you need to review changes before committing, and set `ITERATIVE_PROMPT_TRACE=false` when you want the payload printed without JSONL or helm-log changes.
+`begin` returns a request hash; `finish` rejects it if you changed the request after the agent read it. With tracing on, look for the JSONL records and `(tracked: start : finish)` annotation. Turning tracing off suppresses the journal and tracking annotation, not the RESULT. Turning autocommit off leaves the work and RESULT uncommitted.
 
 For advanced work, `multi result` lets one UPD contain several independent sub-tasks with one RESULT and commit per sub-task, while multi-repo rules keep commits separate in each repository and require the compact chat receipt to list every touched repository.
 
 ### What just happened
 
-The same `development log` was driven by two completely different runtimes. The pattern (UPD/RESULT, `<follow>`, `go`, status lifecycle, and atomic commits) is identical — only the wakeup mechanism differs. In the IDE runtime, `vscode_askQuestions` is the primary re-arm mechanism and the async watcher is a fallback. In the CLI runtime, `--autopilot` keeps a single long process alive around the blocking watcher. Pick whichever runtime fits the situation.
+The same log works in both runtimes. The IDE dispatches a selected UPD explicitly; a CLI consumer can use the watcher to find a ready UPD. Both process the selected request through the same lifecycle.
 
 ---
 
@@ -332,10 +291,10 @@ The same `development log` was driven by two completely different runtimes. The 
 - ✅ Verified the AI completed the action items and wrote a `### RESULT`
 - ✅ Confirmed the output file was saved in the same folder as the prompt
 - ✅ Added a `## UPD2` block and saw the agent pick it up incrementally
-- ✅ Installed the Copilot CLI and launched the same `development log` via `run_cli.py` (CLI runtime)
-- ✅ Saw the CLI runtime process a new `## UPD3` and survive past the commit thanks to `--autopilot`
-- ✅ Explained the `status.py --start` → RESULT → `status.py --finish` → commit sequence
-- ✅ Configured safe runtime defaults from `.env.example` without committing `.env`
+- ✅ Saw the CLI watcher return the number and heading line for `## UPD3`
+- ✅ If using Copilot CLI, dispatched that occurrence and checked its RESULT
+- ✅ Explained `begin` → work and verification → `finish`
+- ✅ Kept the exercise uncommitted and located the settings for optional tracing and autocommit
 - ✅ Explained when to use multi-result mode and how multi-repository commits stay separate
 
 ---
@@ -346,16 +305,16 @@ The same `development log` was driven by two completely different runtimes. The 
    Key points: chat history is temporary and hard to rediscover; a file is permanent, version-controlled, and re-runnable.
 
 2. **What does the `<follow>` block do at the top of the prompt file?**  
-   Key points: it tells the agent to load the iterative prompt skill, which defines the UPD/RESULT workflow, the `go` trigger, and the polling loop.
+   Key points: it identifies the skill that defines the UPD/RESULT workflow.
 
 3. **What is the purpose of `## UPD[N]` blocks?**  
-   Key points: they extend the prompt incrementally without overwriting the original intent; they preserve a chronological record of how the task evolved; the AI reads everything in one file.
+   Key points: they preserve a chronological record without overwriting earlier requests; the agent can load the history it needs.
 
 4. **What does the `go` keyword do?**  
-   Key points: it signals the agent to start processing the current UPD block; without it, the agent assumes you're still writing and waits.
+   Key points: a final standalone `go` marks a ready request for the optional CLI watcher. It is not required for explicit IDE dispatch.
 
 5. **What's the risk of exporting a full chat session vs. keeping a prompt file?**  
-   Key points: chat exports can include code fragments, `.env` contents, or other sensitive data; a prompt file contains only your intent and is safe to commit.
+   Key points: either artifact can contain sensitive data. Review the log and its linked artifacts before staging or sharing.
 
 6. **Can you re-run a prompt file on updated materials?**  
    Key points: yes — because the prompt is a file, you can rerun it as the folder contents evolve, effectively "refreshing" the analysis.
@@ -363,17 +322,19 @@ The same `development log` was driven by two completely different runtimes. The 
 7. **What should the folder contain before you write the kickoff prompt?**  
    Key points: all the raw materials (code, transcripts, notes, chat excerpts) should already be placed in the folder so the AI can access them when the prompt runs.
 
-8. **How does the iterative prompt approach save premium requests?**  
-   Key points: the agent enters a polling loop after completing each UPD, consuming zero requests while waiting; you add the next UPD at your own pace and the agent picks it up automatically.
+8. **Does the watcher use a model request while waiting?**
+
+   Key points: the watcher only reads the file; a separate consumer decides when to invoke a model.
 
 9. **What's the difference between the IDE runtime and the CLI runtime?**  
-   Key points: same pattern (`<follow>`, UPD/RESULT, `go`, status lifecycle, atomic commits), different wakeup mechanism. IDE runtime uses `vscode_askQuestions` as the primary re-arm mechanism and keeps the async watcher as a fallback. CLI runtime uses a single `copilot` process kept alive by `--autopilot --max-autopilot-continues N` and a blocking watcher inside that process.
+   Key points: both use the same lifecycle. The IDE dispatches explicitly; the optional CLI watcher reports a ready occurrence without running it.
 
-10. **Why does the CLI runtime require `--autopilot`?**  
-    Key points: the `copilot` CLI normally ends the turn after a clear completion point (e.g. successful `git commit`); without `--autopilot` it would exit after the first UPD. `--autopilot` lets the model self-continue past those natural turn-end points so the watcher loop can iterate.
+10. **Who decides whether to wait for another CLI update?**
 
-11. **Why must `status.py --finish` run before `git add` and `git commit`?**
-   Key points: finish adds the tracking annotation and JSONL record; running it first lets the work, RESULT, tracking data, and helm-log enter the same atomic commit. The hash intentionally excludes Git commit state so it remains stable before and after the commit.
+    Key points: the caller. The skill does not own agent startup, authentication, or a continuation loop.
+
+11. **What does `lifecycle finish` do besides writing the RESULT?**
+    Key points: it validates the processed request hash, records tracking if enabled, and commits the scoped files only when autocommit is on.
 
 12. **When would you use `multi result` or the multi-repository rules?**
    Key points: use `multi result` for several independent sub-tasks inside one UPD, with one RESULT and commit per sub-task; use multi-repository rules when a change touches a nested repository and its parent or several repositories, committing each repository separately with linked tags.
@@ -383,7 +344,7 @@ The same `development log` was driven by two completely different runtimes. The 
 ## Troubleshooting
 
 **The AI didn't read all my files**  
-Make sure Agent Mode is active and the folder is open as the workspace root. In VS Code, the AI reads files relative to the open workspace — if the research folder is a subfolder, you may need to open it as its own workspace.
+Make sure the course repository is the open workspace. Point the agent to `work/058-task/` if it did not locate the research materials.
 
 **The agent didn't write a `### RESULT` block**  
 Check that the `<follow>iterative-prompt/SKILL.md</follow>` block is at the top of the file. Without it, the agent doesn't know about the UPD/RESULT convention.
@@ -391,29 +352,26 @@ Check that the `<follow>iterative-prompt/SKILL.md</follow>` block is at the top 
 **The output file was saved in the wrong location**  
 Be specific in your action items: "Save as `output.md` in the same folder as this prompt file." The AI interprets relative paths from wherever it's currently working.
 
-**The prompt file doesn't have a Run button in VS Code**  
-Check that you have a recent version of the GitHub Copilot extension. The `.prompt.md` runner was introduced in later releases. Alternatively, open the file, select all, and paste into the Copilot chat manually.
+**The Iterative Prompt agent does not appear in VS Code**
+
+Open the course repository rather than just the practice folder, and reload VS Code so Copilot can discover the workspace agent.
 
 **The agent stopped after UPD1 and didn't pick up UPD2**  
-Make sure UPD2 ends with `go`. The agent only processes blocks that have the `go` trigger at the end.
+Select the `## UPD2` heading and send `UPD2` to the agent. This is expected in the IDE.
 
 **(CLI runtime) `copilot: command not found`**  
-Install the Copilot CLI: `npm install -g @anthropic-ai/copilot`. Make sure your npm global bin folder is on `PATH`.
+Follow the [Copilot CLI setup guide](../../instructions/github-copilot-cli-installation.agent.md) and verify that `copilot --version` works.
 
-**(CLI runtime) `402 quota` error on launch**  
-No or invalid token. Set `GH_TOKEN` to a GitHub fine-grained PAT with `Copilot Requests` permission.
+**(CLI runtime) The watcher times out**
 
-**(CLI runtime) CLI process exits after the first UPD**  
-The `--autopilot` flag is missing. The `run_cli.py` wrapper enables it by default — if you're invoking `copilot` manually, add `--autopilot --max-autopilot-continues 50`.
+Check the log path and ensure the pending update ends with a standalone `go` outside a code block. Check the [watcher contract](../../instructions/iterative-prompt/scripts/watch/SKILL.md) for exit codes.
 
-**(CLI runtime) CLI summarises the agent file and asks "what would you like to do?"**  
-You passed the helm-log directly as `-p` instead of the agent-identity file. Use `run_cli.py`, or pass `-p @instructions/iterative-prompt/cli-agent.md` and set `ITERATIVE_PROMPT_HELM_LOG` to the helm-log path.
+**Lifecycle writes tracking to an unexpected directory**
 
-**`status.py` cannot find its settings or writes to an unexpected directory**
-Copy [`.env.example`](https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/iterative-prompt/.env.example) to the workspace `.env`, keep the real file ignored, and remember that closer `.env` files override parent settings. Use `--cwd` when running the script from a different working directory.
+Check the [settings contract](../../instructions/iterative-prompt/contract/settings.md) for process overrides and `.env` resolution. Relative journal paths are relative to the launch workspace.
 
 **The installed agent or prompt shortcut points to `.dark-factory/bricks`**
-Refresh the installation from [`instructions/iterative-prompt/install/list.txt`](../../instructions/iterative-prompt/install/list.txt) and use the local source files under `instructions/iterative-prompt/`. The course checkout does not require a `.dark-factory` directory.
+Reload the [workspace agent](../../.github/agents/iterative-prompt.agent.md) and use the local skill under `instructions/iterative-prompt/`. The course checkout does not require a `.dark-factory` directory.
 
 ---
 

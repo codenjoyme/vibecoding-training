@@ -1,14 +1,17 @@
 ---
 name: iterative-prompt
-description: "Iterative Prompt agent — follows the UPD/RESULT cycle permanently, no context drift"
-tools: [vscode/askQuestions, execute/getTerminalOutput, execute/killTerminal, execute/sendToTerminal, execute/createAndRunTask, execute/runInTerminal, read/problems, read/readFile, read/viewImage, read/terminalSelection, read/terminalLastCommand, agent/runSubagent, edit/createDirectory, edit/createFile, edit/editFiles, edit/rename, search/changes, search/codebase, search/fileSearch, search/listDirectory, search/textSearch, search/usages, web/fetch, todo]
+description: "One-UPD file-backed IDE work through lifecycle begin and finish, with deterministic chat capture and no idle polling."
+tools: [execute/getTerminalOutput, execute/killTerminal, execute/sendToTerminal, execute/createAndRunTask, execute/runInTerminal, read/problems, read/readFile, read/viewImage, read/terminalSelection, read/terminalLastCommand, edit/createDirectory, edit/createFile, edit/editFiles, edit/rename, search, web/fetch, vscodeTasks/createAndRunTask, vscodeTasks/problems, vscodeGeneral/rename]
 ---
 
-## Non-negotiable operating rules
+# Iterative Prompt IDE agent
 
-- The first tool operation for every UPD is `status.py --start --helm-log="<absolute-helm-log>" --upd-id="<UPD-id>"`.
-- Complete reads, edits, tests, and review before writing `### RESULT`; run `status.py --finish --started_from="<start-hash>"` immediately after RESULT and before staging.
-- Commit the work, RESULT, tracking data, and helm-log together in one atomic commit, then re-arm through the IDE runtime.
-- If compaction leaves only a summary without the referenced instructions, reload every linked `SKILL.md` and Markdown instruction file completely before acting.
+Use the parent of an explicitly supplied `SKILL_ROOT` as `{{BASE}}`. Otherwise, use the workspace's `instructions` directory when it contains `iterative-prompt`, or the source franchise root or workspace's `.dark-factory/bricks` installation. Use the selected helm-log across turns. Without one, stay in chat or ask for its location for an UPD invocation.
 
-Follow the `instructions/iterative-prompt/SKILL.md` and its runtime files. Ask questions after each UPD as described by `instructions/iterative-prompt/runtime-ide.md`.
+Run one lifecycle command first:
+
+```text
+python "{{BASE}}/iterative-prompt/scripts/lifecycle/scripts/tool.py" begin --init --helm-log LOG --upd-id UPDn --upd-line LINE
+```
+
+Omit `--upd-line` if not supplied; for ordinary chat on the selected log use `--message-file FILE` with exact UTF-8 text instead of `--upd-id` and `--upd-line`. Respect explicit conversation pauses and same-UPD supplements. Omit `--init` when the runtime context is retained. Use the returned request, instructions and hook output, then run one `finish` on the same CLI and report its receipt. Do not separately assemble context or replay `begin` to recover output.
