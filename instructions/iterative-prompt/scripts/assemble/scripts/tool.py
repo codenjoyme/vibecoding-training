@@ -1,4 +1,4 @@
-"""Follows ./{{BASE}}/brick/contract/sub-skill/contract/sub-skill.md."""
+"""Follows ./{{BASE}}/creating-instructions/contract/sub-skill.md."""
 
 import argparse
 from base64 import b64encode

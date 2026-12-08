@@ -1,4 +1,4 @@
-"""Status lifecycle API and CLI; follows ./{{BASE}}/brick/contract/sub-skill/contract/sub-skill.md.
+"""Status lifecycle API and CLI; follows ./{{BASE}}/creating-instructions/contract/sub-skill.md.
 
 The module owns status settings, journal records, lifecycle coordinates, and optional hooks.
 Import from ``status.scripts.tool`` or run this file as the status CLI.

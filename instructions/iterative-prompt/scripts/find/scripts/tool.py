@@ -1,4 +1,4 @@
-"""Prompt discovery API and CLI; follows ./{{BASE}}/brick/contract/sub-skill/contract/sub-skill.md.
+"""Prompt discovery API and CLI; follows ./{{BASE}}/creating-instructions/contract/sub-skill.md.
 
 Import from ``find.scripts.tool`` or run this file as the nested skill's CLI.
 """

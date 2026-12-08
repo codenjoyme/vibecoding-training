@@ -1,6 +1,6 @@
 """Reusable audible-notification API and CLI for the iterative-prompt Brick.
 
-This module follows ./{{BASE}}/brick/contract/sub-skill/contract/sub-skill.md.
+This module follows ./{{BASE}}/creating-instructions/contract/sub-skill.md.
 Optional publication infrastructure does not affect local CLI use.
 """
 from __future__ import annotations

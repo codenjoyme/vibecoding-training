@@ -1,6 +1,6 @@
 # Approval-test coverage map
 
-All seven nested Python sub-skills keep their only production implementation at `<sub-skill>/scripts/tool.py`, use implicit namespace imports without `__init__.py`, and provide `tests/case1/test.ps1` Docker snapshot launchers under the [sub-skill contract](../../brick/contract/sub-skill/contract/sub-skill.md). Their Markdown scenarios invoke the public `scripts/tool.py` entrypoints directly; inline Python is limited to API-only probes, fixture creation, and normalization. [cli-test-runner](../../cli-test-runner/SKILL.md) remains the only scenario engine; [run_snapshots.py](run_snapshots.py) is its archive-transport fallback.
+All seven nested Python sub-skills keep their only production implementation at `<sub-skill>/scripts/tool.py`, use implicit namespace imports without `__init__.py`, and provide `tests/case1/test.ps1` Docker snapshot launchers under the [sub-skill contract](../../creating-instructions/contract/sub-skill.md). Their Markdown scenarios invoke the public `scripts/tool.py` entrypoints directly; inline Python is limited to API-only probes, fixture creation, and normalization. [cli-test-runner](../../cli-test-runner/SKILL.md) remains the only scenario engine; [run_snapshots.py](run_snapshots.py) is its archive-transport fallback.
 
 | Behavior family | Direct snapshot evidence |
 |---|---|

@@ -1,6 +1,6 @@
 # From Prompt to Instruction System
 
-> **Time:** 30-35 minutes
+> **Time:** 35-40 minutes
 >
 > **Goal:** Transform one-time prompts into reusable instruction architecture
 
@@ -379,7 +379,23 @@ Before creating or materially changing a tool, script, skill, or Brick, read the
 
 ---
 
-## Part 6: Capturing Session Knowledge (5 minutes)
+## Part 6: Composite Skills and Sub-skills (4 minutes)
+
+A composite skill coordinates a larger workflow. Its parent `SKILL.md` explains when to use the workflow, which capabilities to call, and in what order. A nested sub-skill is still part of that parent, but it has its own `SKILL.md` so the agent can use it directly for a smaller task.
+
+### Example: A CSV Quality Report
+
+Build on Part 5. A parent `review-csv` skill coordinates reading the CSV, validating email addresses, and formatting the report. If the operator asks for independently usable capabilities, make `validate-emails` and `format-report` sub-skills. The validation sub-skill documents the accepted input and how it reports invalid addresses; the formatter documents the validation results it accepts and the report it produces. Keep CSV reading as an ordinary helper if callers never need to invoke it separately.
+
+**Rule of thumb:** Use a plain script for an implementation detail. Use a sub-skill when agents need to select the capability on its own and need guidance to use it correctly. Link it from the parent rather than duplicating its usage instructions, and document any shared code it needs.
+
+**Quick check:** If a caller already has validation results and only wants a report, which skill should it use? The formatter sub-skill, without rerunning the parent workflow.
+
+See the [nested sub-skill contract](../../instructions/creating-instructions/contract/sub-skill.md) for layout, dependencies, and testing.
+
+---
+
+## Part 7: Capturing Session Knowledge (5 minutes)
 
 ### The Critical Habit
 
@@ -442,7 +458,7 @@ update ./instructions/create-api-client.agent.md with new knowledge from this se
 
 ---
 
-## Part 7: Making Agents Follow Instructions (3 minutes)
+## Part 8: Making Agents Follow Instructions (3 minutes)
 
 ### What If AI Doesn't See Instruction?
 
@@ -513,7 +529,7 @@ Create email validation function
 
 ---
 
-## Part 8: Practical Exercise (2 minutes)
+## Part 9: Practical Exercise (2 minutes)
 
 ### Your Turn: Create Instruction System
 

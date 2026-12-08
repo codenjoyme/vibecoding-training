@@ -1,6 +1,6 @@
 """Publish instruction content through destination-specific adapters.
 
-Follows ./{{BASE}}/brick/contract/sub-skill/contract/sub-skill.md.
+Follows ./{{BASE}}/creating-instructions/contract/sub-skill.md.
 CLI: python ./{{BASE}}/creating-instructions/scripts/write-entrypoints/scripts/tool.py
 """
 

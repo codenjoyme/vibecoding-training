@@ -1,4 +1,4 @@
-"""Whole-file reading; follows ./{{BASE}}/brick/contract/sub-skill/contract/sub-skill.md.
+"""Whole-file reading; follows ./{{BASE}}/creating-instructions/contract/sub-skill.md.
 
 Import from ``read-file.scripts.tool`` or run this file as the nested skill's CLI.
 """

@@ -1,4 +1,4 @@
-"""Canonical prompt-index API and CLI; follows ./{{BASE}}/brick/contract/sub-skill/contract/sub-skill.md.
+"""Canonical prompt-index API and CLI; follows ./{{BASE}}/creating-instructions/contract/sub-skill.md.
 
 Import from ``index.scripts.tool`` or run this file as the nested skill's CLI.
 """

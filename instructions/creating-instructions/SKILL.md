@@ -180,6 +180,7 @@ Each entry below is an instruction file with a one-line description. Optional su
   ```
 - For IDE wrappers (VSCode prompts, Cursor rules, Claude commands) reference `./instructions/[name]/SKILL.md` instead of `[name].agent.md`.
 - When a skill grows complex enough to need its own sub-catalog, add `instructions/[name]/main.agent.md` and link it from the root catalog.
+- For a larger workflow with several separately invokable capabilities, use a **composite skill** when the operator explicitly requests nested sub-skills. Keep orchestration and links in the parent `SKILL.md`; put each capability's usage, inputs, and outputs in its own `scripts/<sub-skill>/SKILL.md`. Keep implementation-only helpers as scripts. Follow the [nested sub-skill contract](contract/sub-skill.md) for layout, dependencies, and verification.
 
 ## Main rules 
 

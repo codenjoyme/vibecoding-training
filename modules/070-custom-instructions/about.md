@@ -1,6 +1,6 @@
 # Custom Instructions: From Prompt to Reusable System
 
-**Duration:** 30-35 minutes
+**Duration:** 35-40 minutes
 
 **Skill:** Evolution from one-time prompts to instruction architecture
 
@@ -12,6 +12,7 @@
 - IDE-agnostic instruction architecture (main.agent.md pattern)
 - Single Responsibility Principle (SRP) and when to split instructions
 - Unix philosophy: small, composable tools and skills
+- Composite skills: one parent workflow with focused sub-skills
 - Action verbs and naming conventions
 - Capturing session knowledge into instructions
 - Updating vs creating new instructions

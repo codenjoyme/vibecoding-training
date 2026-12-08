@@ -1,6 +1,6 @@
 """Batch iterative-prompt ingress and completion without owning model execution.
 
-Contract: ./{{BASE}}/brick/contract/sub-skill/contract/sub-skill.md
+Contract: ./{{BASE}}/creating-instructions/contract/sub-skill.md
 """
 from __future__ import annotations
 

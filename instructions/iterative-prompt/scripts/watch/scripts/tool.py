@@ -1,4 +1,4 @@
-"""Resilient helm-log watcher API and CLI; follows ./{{BASE}}/brick/contract/sub-skill/contract/sub-skill.md.
+"""Resilient helm-log watcher API and CLI; follows ./{{BASE}}/creating-instructions/contract/sub-skill.md.
 
 Wakes when a source-ordered pending/in-progress UPD request ends with go, either
 at startup or after the file changes. Survives transient errors (file lock by
