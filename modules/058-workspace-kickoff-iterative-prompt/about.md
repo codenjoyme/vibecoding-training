@@ -1,6 +1,7 @@
 # Workspace Kickoff with Iterative Prompt
 
-**Duration:** 5-7 minutes  
+**Duration:** 25-35 minutes
+
 **Skill:** Start any AI-assisted investigation by creating a `development log` (`main.prompt.md`) that evolves with `## UPD[N]` blocks — a living document that stays in version control alongside your work
 
 **👉 [Start hands-on walkthrough](walkthrough.md)**
@@ -15,14 +16,17 @@
 - Running the same `development log` from a terminal without an IDE
 - Leaving breadcrumbs for your future self and teammates
 - Growing the prompt incrementally with `## UPD[N]` / `### RESULT` blocks
-- Using `iterative-prompt/SKILL.md` to formalize the pattern across projects
+- Selecting the `iterative-prompt` agent or adapting its definition to another IDE
+- Dispatching an exact UPD in a separate session and capturing chat tasks in the selected log
+- Amending an active request without restarting it
+- Pausing file-backed work, then importing the dialogue and resuming when capture is available
 - Using `lifecycle begin` and `finish` for UPD tracking and line coordinates
 - Configuring autocommit and trace behavior through `.env.example`
 - Handling multi-result updates and changes across multiple Git repositories
 
 ## Learning Outcome
 
-Ability to kick off any AI-assisted research or exploration by creating a `development log` (`main.prompt.md`) that describes materials and goals — and then grow it with `## UPD[N]` blocks as the investigation evolves. The learner can dispatch a UPD from the IDE, detect a ready update from the terminal, and explain the shared lifecycle and optional tracking and commits.
+Create a `development log` (`main.prompt.md`) for an investigation and grow it with `## UPD[N]` blocks. Dispatch an exact UPD in a dedicated IDE session, turn a chat message into a new UPD, amend an active request, and pause and resume file-backed work. Detect a ready update from the terminal and explain how the shared lifecycle records results and optionally tracks or commits changes.
 
 ## Prerequisites
 

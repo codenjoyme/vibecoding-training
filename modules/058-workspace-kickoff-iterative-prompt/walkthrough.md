@@ -14,7 +14,8 @@ You'll create a small research workspace with sample materials and a `developmen
 |---|---|
 | Research folder | Holds all the raw materials (code, transcripts, notes) |
 | `main.prompt.md` | The `development log` — describes the materials and what you want done |
-| `<follow>` block | Links to the iterative prompt skill so the agent knows the UPD workflow |
+| `<follow>` block | Identifies the iterative prompt skill for a reader starting from the file |
+| `iterative-prompt` agent | Applies the IDE workflow consistently across turns, without repeating the `<follow>` instruction in chat |
 | `## UPD[N]` blocks | Incremental updates that grow the `development log` over time |
 | **IDE runtime** | Dispatch one UPD explicitly through the Iterative Prompt agent |
 | **CLI runtime** | Optional watcher that tells a caller which UPD is ready |
@@ -137,8 +138,8 @@ Use the **IDE runtime** to process one UPD without copying the whole file into c
 ### Steps
 
 1. Open `work/058-task/main.prompt.md` and select the `## UPD1` heading.
-2. In VS Code Copilot Chat, select the `iterative-prompt` agent. The course checkout already includes it. In other IDEs, attach the file and explicitly direct the agent to the local skill and selected UPD.
-3. Tell the agent which log to use and that this exercise is review-only: `Run UPD1 in work/058-task/main.prompt.md. Disable autocommit for this exercise; do not stage or commit.`
+2. Keep this coaching chat open for the walkthrough. Start a **separate IDE chat session** for the exercise and select `iterative-prompt` there. The course checkout includes the VS Code agent. If your IDE does not show it, use the setup instructions in [Part 8](#part-8-choose-or-configure-the-iterative-prompt-agent), then return here. The learner dispatches the update in that session; the coach does not delegate it to a subagent.
+3. In that session, send `Run UPD1 in work/058-task/main.prompt.md. Keep autocommit disabled throughout this exercise; do not stage or commit.` If needed, apply the process setting in Part 6 before sending this first request.
 4. Watch the agent work. It stops after the selected UPD and reports a receipt. There is no IDE watcher, popup, or automatic next-UPD dispatch.
 
 5. After it finishes, check that `output.md` (or whatever you named the result file) was created in the same folder.
@@ -199,7 +200,7 @@ Add them to output.md under a separate heading `## Action Items`.
 
 3. Save the file.
 
-4. Select `## UPD2` and send `UPD2` to the same agent. If you started a new chat, specify the log path and review-only mode again.
+4. Select `## UPD2` and send `UPD2` in your dedicated `iterative-prompt` session. If you started a new chat, specify the log path and review-only mode again.
 
 5. Confirm that the agent added the action items to `output.md` and recorded a new RESULT without rewriting UPD1.
 
@@ -221,14 +222,6 @@ The skill keeps the pattern and runtime mechanics separate, with a few operation
 | [IDE runtime](../../instructions/iterative-prompt/contract/runtime-ide.md) | One explicit dispatch per turn; receipts and conversation pauses |
 | [CLI runtime](../../instructions/iterative-prompt/contract/runtime-cli.md) | One-shot readiness and the caller's responsibilities |
 | [Lifecycle](../../instructions/iterative-prompt/scripts/lifecycle/SKILL.md) | `begin`, guarded `finish`, and optional tracking and commits |
-
-### Creating the Copilot agent (no context drift)
-
-VS Code discovers the course's [workspace agent](../../.github/agents/iterative-prompt.agent.md). In a separate workspace, bring over the skill directory and copy the [source agent](../../instructions/iterative-prompt/agent/iterative-prompt.agent.md) to `.github/agents/iterative-prompt.agent.md`, preserving its YAML front matter. Reload VS Code and select `iterative-prompt` from the **agent picker**:
-
-![Iterative Prompt agent in the VS Code agent picker](tools/img/01-iterative-prompt-agent-picker.png)
-
-Once a log is selected, the agent keeps using it across turns. To discuss something without recording it, explicitly pause the file-backed workflow.
 
 ---
 
@@ -283,6 +276,132 @@ The same log works in both runtimes. The IDE dispatches a selected UPD explicitl
 
 ---
 
+## Part 8: Choose or Configure the Iterative Prompt Agent
+
+### What we'll do
+
+Check that your IDE can select a dedicated `iterative-prompt` agent. The file's `<follow>` block points to the skill; selecting the agent is the more reliable alternative to relying on that block alone. It gives the session a consistent entry point for dispatch and completion. Keep the block in the example log so someone opening the file can still find the skill.
+
+### Steps
+
+1. In VS Code, confirm that the **agent picker** shows `iterative-prompt`. The course's [workspace agent](../../.github/agents/iterative-prompt.agent.md) is already installed for this checkout.
+
+   ![Iterative Prompt agent in the VS Code agent picker](./tools/img/01-iterative-prompt-agent-picker.png)
+
+2. If your platform does not have the agent, give your AI harness the [source agent definition](../../instructions/iterative-prompt/agent/iterative-prompt.agent.md) and ask it to create the equivalent using your platform's supported custom-agent format, location, and terminal tools. Use this prompt:
+
+   ```text
+   Create an iterative-prompt custom agent for this platform using the source
+   agent definition at instructions/iterative-prompt/agent/iterative-prompt.agent.md.
+   Preserve the local skill path, explicit UPD dispatch, selected-log chat capture,
+   and lifecycle begin and finish. Use this platform's agent format and tools.
+   Tell me where to select the new agent.
+   ```
+
+3. Reload the IDE or open a fresh session if required, then verify you can select the agent. If the platform has no custom-agent support, use an Agent Mode session and explicitly give it the local skill, IDE runtime, and selected log. This is a fallback, not evidence that a custom agent was installed.
+
+### What just happened
+
+You verified how to enter the same workflow on your platform. Installing or selecting the agent does not select a log on its own.
+
+---
+
+## Part 9: Dispatch from a Separate IDE Session
+
+### What we'll do
+
+Start a fresh working session while keeping the coaching chat separate. Use the same practice log to verify that the record survives the change of session.
+
+### Steps
+
+1. Wait for any IDE or CLI run on the practice log to finish. Only one agent should write to the log at a time.
+2. Append a new, unused `## UPD` heading (for example, `## UPD4` after Part 7) to `work/058-task/main.prompt.md`. Give it a read-only task: `Read output.md and report the section headings. Do not edit the report.`
+3. Start a new IDE chat, select `iterative-prompt`, and send the identifier with its log path (for example, `Run UPD4 in work/058-task/main.prompt.md. Keep autocommit disabled for this session; do not stage or commit.`). You can use just the UPD number on subsequent turns once that log is selected. No `go` is needed.
+4. Verify that the receipt links to the intended UPD and its new RESULT. Bring the receipt back to the coaching chat rather than asking the coach to run the task for you.
+
+### What just happened
+
+The new session worked from the selected log, not from the old chat's memory. The receipt points to the outcome in the file.
+
+---
+
+## Part 10: Turn an Ordinary Chat Message into a New UPD
+
+### What we'll do
+
+Send a request in chat without typing a block by hand. The [ingress rules](../../instructions/iterative-prompt/contract/ingress.md) determine where that request goes.
+
+### Steps
+
+1. In the dedicated session with `work/058-task/main.prompt.md` already selected, send this exact message without an UPD reference:
+
+   ```text
+   Which question about booking reminders did the team leave open? Answer in the log without changing the report.
+   ```
+
+2. Refresh the log and compare the new request body with what you sent. Verify that a new `## UPD` was allocated, its body preserves the chat text, and its `### RESULT` contains the answer. Earlier blocks and the report should be unchanged.
+
+### What just happened
+
+Even a question becomes file-backed work when the session has an active log and is not paused. Ordinary unreferenced text creates a new request; an explicit supplement to a running UPD does not.
+
+---
+
+## Part 11: Amend an Active UPD Without Restarting It
+
+### What we'll do
+
+Change a request while it is in flight. The [amendment contract](../../instructions/iterative-prompt/contract/amendments.md) checks the selected request's hash at meaningful checkpoints and again at completion.
+
+### Steps
+
+1. Append a new UPD asking the agent to cross-check the report against both source files, then summarize any discrepancies in the RESULT without editing the report. Dispatch that block in your dedicated session.
+2. While it is still running, save this at the end of the **request body**, before any RESULT or next UPD heading: `Also report who is responsible for preparing the sign-up instructions and when they are due.` You do not need another `go` or a second dispatch. Alternatively, if your IDE supports interrupting the active turn with a message, send: `This is a supplement to the current UPD, not a new task: also report who is responsible for preparing the sign-up instructions and when they are due.` Use one method for the exercise; if the host only queues chat messages, use the saved-file method.
+3. Verify that the same UPD's RESULT includes the requested owner and deadline and that no extra UPD was created. If the agent finished before you saved the edit, leave the completed history alone and retry with a new practice UPD.
+
+### What just happened
+
+The agent can notice a saved change after a batch of work or a verification step. It reloads the request, handles the differences, and repeats affected checks. If a change has not yet been processed, `finish` rejects the stale hash before recording a RESULT; the agent must incorporate the amendment before completing. This is not continuous polling and does not reopen an already finished request.
+
+---
+
+## Part 12: Pause the Workflow, Then Capture and Resume
+
+### What we'll do
+
+Keep the session's working context for a discussion without immediately logging each message. Import that dialogue explicitly when the capture integration is available.
+
+### Steps
+
+1. Between UPDs in the dedicated session, send: `Pause the file-backed workflow. Let's talk in chat without logging this discussion yet.` Then ask how the library could measure unused bookings. Confirm the log does not gain a new UPD during the discussion.
+2. When the discussion is over, review it for secrets or sensitive material, then send: `Capture the paused dialogue in the selected helm-log and resume the iterative-prompt workflow. Keep autocommit disabled.` With the optional upstream `run-telemetry` session-token-report available, the agent exports the pause request and ensuing dialogue up to but excluding the capture command, imports the exchanges once, and records the capture command separately.
+3. If capture is unavailable in the course checkout or fails before import, expect an error and no automatic resumption. Do not retry blindly or assume the chat was copied. To continue without import, explicitly say `Resume the iterative-prompt workflow without capturing this conversation.`
+4. Once resumed, send a new unreferenced practice question and verify it goes to the same log again. If capture succeeded, check that the dialogue appears once before that new work.
+
+### What just happened
+
+Pausing preserves the session and selected log without writing to it. Capturing is an explicit operation, not a default consequence of resuming. See the [IDE pause and capture contract](../../instructions/iterative-prompt/contract/runtime-ide.md#conversation-pause).
+
+---
+
+## Part 13: Target an Exact UPD When Numbers Repeat
+
+### What we'll do
+
+Use a heading coordinate when the log contains repeated UPD numbers, which can happen after importing history. Do not change the existing log just to manufacture a duplicate.
+
+### Steps
+
+1. In the editor, find the heading line for the unexecuted `UPD3` from Part 7, if you skipped its optional CLI execution. Otherwise append a new read-only practice request with an unused number. Use that heading as the target for this exercise.
+2. In the dedicated session, send the log path, UPD number, and exact heading line, or link directly to the heading. For example, adapting the identifier and line to your file: `Run UPD3 at heading line 25 in work/058-task/main.prompt.md. Do not stage or commit.`
+3. Compare the receipt's UPD and RESULT links with the editor. If you gave an ambiguous or stale target, locate the correct heading and provide its updated coordinates rather than telling the agent to guess.
+
+### What just happened
+
+The log path and heading line identify a specific occurrence. The number alone does not always do so. See the [format and identity contract](../../instructions/iterative-prompt/contract/log-format.md).
+
+---
+
 ## Success Criteria
 
 - ✅ Created `work/058-task/` with at least 2 sample materials
@@ -296,48 +415,30 @@ The same log works in both runtimes. The IDE dispatches a selected UPD explicitl
 - ✅ Explained `begin` → work and verification → `finish`
 - ✅ Kept the exercise uncommitted and located the settings for optional tracing and autocommit
 - ✅ Explained when to use multi-result mode and how multi-repository commits stay separate
+- ✅ Selected the bundled agent or configured the platform equivalent (or identified the explicit fallback)
+- ✅ Dispatched an exact UPD from a separate working session and checked its receipt
+- ✅ Sent a chat question that became a new UPD with its own RESULT
+- ✅ Amended an active UPD and verified the addition was handled in the same block
+- ✅ Paused without logging, then resumed with capture if available or explicitly without it
 
 ---
 
 ## Understanding Check
 
-1. **Why save the kickoff prompt as a file instead of typing in the chat?**  
-   Key points: chat history is temporary and hard to rediscover; a file is permanent, version-controlled, and re-runnable.
-
-2. **What does the `<follow>` block do at the top of the prompt file?**  
-   Key points: it identifies the skill that defines the UPD/RESULT workflow.
-
-3. **What is the purpose of `## UPD[N]` blocks?**  
-   Key points: they preserve a chronological record without overwriting earlier requests; the agent can load the history it needs.
-
-4. **What does the `go` keyword do?**  
-   Key points: a final standalone `go` marks a ready request for the optional CLI watcher. It is not required for explicit IDE dispatch.
-
-5. **What's the risk of exporting a full chat session vs. keeping a prompt file?**  
-   Key points: either artifact can contain sensitive data. Review the log and its linked artifacts before staging or sharing.
-
-6. **Can you re-run a prompt file on updated materials?**  
-   Key points: yes — because the prompt is a file, you can rerun it as the folder contents evolve, effectively "refreshing" the analysis.
-
-7. **What should the folder contain before you write the kickoff prompt?**  
-   Key points: all the raw materials (code, transcripts, notes, chat excerpts) should already be placed in the folder so the AI can access them when the prompt runs.
-
-8. **Does the watcher use a model request while waiting?**
-
-   Key points: the watcher only reads the file; a separate consumer decides when to invoke a model.
-
-9. **What's the difference between the IDE runtime and the CLI runtime?**  
-   Key points: both use the same lifecycle. The IDE dispatches explicitly; the optional CLI watcher reports a ready occurrence without running it.
-
-10. **Who decides whether to wait for another CLI update?**
-
-    Key points: the caller. The skill does not own agent startup, authentication, or a continuation loop.
-
-11. **What does `lifecycle finish` do besides writing the RESULT?**
-    Key points: it validates the processed request hash, records tracking if enabled, and commits the scoped files only when autocommit is on.
-
-12. **When would you use `multi result` or the multi-repository rules?**
-   Key points: use `multi result` for several independent sub-tasks inside one UPD, with one RESULT and commit per sub-task; use multi-repository rules when a change touches a nested repository and its parent or several repositories, committing each repository separately with linked tags.
+1. **How would a teammate repeat your analysis on updated materials?**
+   Key points: use the saved prompt alongside its source files; earlier UPDs and RESULTs preserve what was asked and done.
+2. **How do `<follow>`, the dedicated agent, and the log path help a fresh IDE session pick up work?**
+   Key points: `<follow>` identifies the skill; the selected agent applies the workflow on each turn; the path and, if needed, the heading line identify the exact UPD.
+3. **When does an ordinary chat question become a new UPD?**
+   Key points: the session has a selected log, is not paused, and the question does not reference or explicitly supplement an existing UPD.
+4. **What happens if you save a correction after `begin` but before `finish`?**
+   Key points: a checkpoint can catch the changed request; guarded `finish` rejects a stale hash. The agent handles the change and rechecks its work before recording the RESULT.
+5. **What does the CLI watcher do with a final standalone `go` that the IDE does not need?**
+   Key points: it reports the ready UPD number and heading line without invoking a model; the caller chooses whether to dispatch it and whether to wait again.
+6. **How do you keep a discussion out of the log, then bring it back deliberately?**
+   Key points: explicitly pause, review the dialogue for sensitive data, and request capture and resumption. If capture is unavailable, explicitly resume without import.
+7. **How do tracing, autocommit, `multi result`, and multiple repositories affect completion?**
+   Key points: tracing adds journal coordinates; autocommit controls scoped commits, not RESULT creation. `multi result` separates independent tasks; multi-repository completion keeps commits separate by repository.
 
 ---
 
@@ -347,7 +448,7 @@ The same log works in both runtimes. The IDE dispatches a selected UPD explicitl
 Make sure the course repository is the open workspace. Point the agent to `work/058-task/` if it did not locate the research materials.
 
 **The agent didn't write a `### RESULT` block**  
-Check that the `<follow>iterative-prompt/SKILL.md</follow>` block is at the top of the file. Without it, the agent doesn't know about the UPD/RESULT convention.
+Verify you selected the dedicated agent, gave it the correct log and UPD, and received a completion receipt. If you are using a generic Agent Mode session instead, point it explicitly to the local skill and IDE runtime. A `<follow>` block by itself is not an IDE dispatch.
 
 **The output file was saved in the wrong location**  
 Be specific in your action items: "Save as `output.md` in the same folder as this prompt file." The AI interprets relative paths from wherever it's currently working.
@@ -358,6 +459,14 @@ Open the course repository rather than just the practice folder, and reload VS C
 
 **The agent stopped after UPD1 and didn't pick up UPD2**  
 Select the `## UPD2` heading and send `UPD2` to the agent. This is expected in the IDE.
+
+**The agent reports that the UPD changed during work**
+
+Keep the amendment in the request body. The agent should reload the selected request and recheck the affected work rather than recording a RESULT for the old hash.
+
+**A paused discussion cannot be imported**
+
+Capture requires the optional upstream integration. If it is unavailable, explicitly resume without capture or stay paused; do not assume missing dialogue has already been imported.
 
 **(CLI runtime) `copilot: command not found`**  
 Follow the [Copilot CLI setup guide](../../instructions/github-copilot-cli-installation.agent.md) and verify that `copilot --version` works.
