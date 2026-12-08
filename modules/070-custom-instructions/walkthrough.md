@@ -1,6 +1,7 @@
 # From Prompt to Instruction System
 
-> **Time:** 20-25 minutes  
+> **Time:** 30-35 minutes
+>
 > **Goal:** Transform one-time prompts into reusable instruction architecture
 
 ---
@@ -360,7 +361,25 @@ Set up the instruction system for my IDE using https://github.com/codenjoyme/vib
 
 ---
 
-## Part 5: Capturing Session Knowledge (5 minutes)
+## Part 5: Unix Philosophy for Instructions and Skills (3 minutes)
+
+SRP helps you decide what belongs in one instruction. The Unix philosophy adds a second question: how can focused tools work together without having to know each other's internals?
+
+- **Do one thing well.** Give each tool one clear job. Keep decisions about when to use it in the workflow, not hard-coded into the tool.
+- **Compose through explicit inputs and outputs.** Use inspectable text formats when they fit, and report invalid input before passing bad data to the next step.
+- **Reuse before building.** Look for an existing tool before asking the agent to write a new one. Expose only the options callers actually need.
+
+### Example: From CSV to a Report
+
+Instead of one script that parses CSV, validates email addresses, and formats a report, compose the steps in an instruction: read the rows with an existing CSV reader, pass the email field to a focused validator, then pass its results to a report formatter. Now the same validator can serve the signup form from Part 1, and changing the report layout does not change how email is validated.
+
+**Quick check:** If you need a different report format, which step should change? Only the formatter. If the input CSV is malformed, the reader should report the error before validation or reporting starts.
+
+Before creating or materially changing a tool, script, skill, or Brick, read the [Unix philosophy checklist](../../instructions/creating-instructions/contract/unix-philosophy.md).
+
+---
+
+## Part 6: Capturing Session Knowledge (5 minutes)
 
 ### The Critical Habit
 
@@ -423,7 +442,7 @@ update ./instructions/create-api-client.agent.md with new knowledge from this se
 
 ---
 
-## Part 6: Making Agents Follow Instructions (3 minutes)
+## Part 7: Making Agents Follow Instructions (3 minutes)
 
 ### What If AI Doesn't See Instruction?
 
@@ -494,7 +513,7 @@ Create email validation function
 
 ---
 
-## Part 7: Practical Exercise (2 minutes)
+## Part 8: Practical Exercise (2 minutes)
 
 ### Your Turn: Create Instruction System
 

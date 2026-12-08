@@ -220,3 +220,13 @@
 - Обновлены [каталог](../../instructions/main.agent.md), [шаблон Copilot](../../.github/prompts/to-create-instruction.prompt.md) и ссылки в документации. Bootstrap теперь сохраняет вспомогательные файлы вместе с навыком и указывает фактический путь создаваемых правил Cursor.
 - Проверены относительные ссылки и структура урока. CLI запущен из `instructions/` и из копии навыка во временном проекте: проверены точные пути и содержимое всех пяти точек входа, включая повторную публикацию Cursor и сохранение старого правила. Живой запуск IDE и полный upstream Docker-набор не проверялись; для последнего в этом репозитории нет `cli-test-runner`.
 
+## UPD310 (tracked: ededface : 38e5346d)
+
+А про unix философию есть part в модуле? Если нет то добавь. [text](../../instructions/creating-instructions/contract/unix-philosophy.md) 
+
+### RESULT (UPD310)
+
+В модуле 070 не было отдельной части про философию Unix. После SRP добавлена [часть 5](../../modules/070-custom-instructions/walkthrough.md#part-5-unix-philosophy-for-instructions-and-skills-3-minutes): одна задача на инструмент, композиция через явные входы и выходы и переиспользование перед написанием нового кода. В ней есть пример обработки CSV, вопрос для самопроверки и ссылка на [чек-лист](../../instructions/creating-instructions/contract/unix-philosophy.md).
+
+Обновлён [обзор модуля](../../modules/070-custom-instructions/about.md). Проверены ссылка, порядок восьми частей и суммарная длительность: 33 минуты.
+

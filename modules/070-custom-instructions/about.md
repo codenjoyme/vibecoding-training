@@ -1,6 +1,7 @@
 # Custom Instructions: From Prompt to Reusable System
 
-**Duration:** 20-25 minutes  
+**Duration:** 30-35 minutes
+
 **Skill:** Evolution from one-time prompts to instruction architecture
 
 ## Topics
@@ -10,6 +11,7 @@
 - Markdown format for AI agents
 - IDE-agnostic instruction architecture (main.agent.md pattern)
 - Single Responsibility Principle (SRP) and when to split instructions
+- Unix philosophy: small, composable tools and skills
 - Action verbs and naming conventions
 - Capturing session knowledge into instructions
 - Updating vs creating new instructions
